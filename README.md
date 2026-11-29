@@ -1,13 +1,27 @@
 # Cmpe249 - Perception-Aware Teleoperation Data Quality for Imitation Learning
 Created by: Nicholas Bao, Baron Cai, Sai Teja Nomula
 
-## Current status (Nov 16, 2026)
+## Current status (Nov 29, 2026): all experiments complete
 
-The project is being built in four versions (v1 baseline, v2 scripted operator + degradation injectors, v3 score + H1, v4 curation + H2/H3); see [`docs/TeleopQ_Architecture_Workflow.pdf`](docs/TeleopQ_Architecture_Workflow.pdf).
+**Result:** selecting 20 seed demonstrations by visibility and latency, z(V) − z(L), before Isaac Lab Mimic amplifies them
+gives a **96% policy success rate**, beating random selection (80% over 3 random draws) by **+16 points, 95% CI [+5, +28]**.
+The originally proposed score q = z(V) − z(L) + z(S) failed (44%), because action smoothness ranks teleoperated demos
+backwards: under latency only slow, cautious attempts succeed.
 
-- **v1 (baseline reproduction): done.** Isaac Lab Mimic → robomimic BC on the Fourier GR-1 pick-and-place task: 300/388 Mimic demos (77.3% yield), **48/50 = 96% policy success**. Report, scripts and model card in [`v1/`](v1/).
-- v2: in progress.
+| Version | What it tested | Key result | Folder (branch) |
+|---|---|---|---|
+| v1 | Baseline: Isaac Lab Mimic → robomimic BC-RNN on the Fourier GR-1 pick-and-place task | 300/388 demos (77.3%); policy **48/50 = 96%** | [`v1/`](v1/) (`v1`) |
+| v2 | Scripted operator with latency and jitter injectors | 250 ms latency drops demo yield to 25.6%; jitter barely matters | [`v2/`](v2/) (`v2`) |
+| v3 | Occlusion injector, 56-seed pool, TeleopQ score vs per-seed yield (H1) | **H1 supported**: ρ(q) − ρ(S) = 0.54 [0.24, 0.83]; smoothness ρ = −0.29 | [`v3/`](v3/) (`v3`) |
+| v4 | 7 seed-selection arms × 4 training seeds × 50 rollouts (H2, H3) | q = **44%**; z(V) − z(L) = 84% (+40 vs q); H3 not resolved | [`v4/`](v4/) (`v4`) |
+| v5 | 3 random draws, z(V) − z(L) − z(S), score as filter, 20-seed selection | z(V) − z(L), 20 seeds = **96%**, +16 [+5, +28] vs random | [`v5/`](v5/) (`v5`) |
 
+Every number links to unedited logs and SHA-256 checksums in each folder's `PROOF.md`. Compute: NVIDIA Brev L40S
+(v1–v3) and AWS g6e.2xlarge L40S (v4–v5); Isaac Sim 6.0.1, Isaac Lab 3.0.0, robomimic 0.4.0. Large files (datasets,
+checkpoints) are archived outside git and identified by hash. Architecture and workflow:
+[`docs/TeleopQ_Architecture_Workflow.pdf`](docs/TeleopQ_Architecture_Workflow.pdf).
+
+**Limitations:** one task, simulation only, a scripted operator, one 56-seed pool, final checkpoints only.
 
 ## Abstract
 Humanoid robots are increasingly trained via imitation learning on teleoperated demonstrations, and recent work confirms that demonstration *quality* — not just task success — is a major bottleneck: novice operators produce jerky, inconsistent, or otherwise flawed demonstrations that still "succeed" but poison downstream policy learning. The closest existing system for this problem (DQAF, 2026) scores real operator sessions holistically after the fact, but because real sessions confound many issues at once and have no ground-truth label for *why* a given demonstration is bad, it cannot say which specific factor — latency, camera noise, occlusion, reduced resolution, incorrect depth, or operator error — actually drives policy failure, or by how much. This project uses a simulator (Isaac Sim, or a fallback simulator if setup time proves prohibitive) to generate humanoid manipulation demonstrations with each of these six factors injected independently at controlled, graded severity levels, trains behavior-cloning policies per condition, and measures policy degradation factor-by-factor — producing, for the first time, a ranked, causal picture of which teleoperation-pipeline weaknesses matter most. A ROS 2 pipeline records, scores (rule-based scorer vs. a lightweight learned classifier/vision model), and labels demonstrations in real time on a laptop, and is evaluated against the simulator's ground-truth corruption labels rather than human judgment.

@@ -1,0 +1,40 @@
+v5 started 09:31:33
+random2 gen start 09:31:34 try 1
+random2 gen end 09:47:34 300/625 (48.0%) successful
+random3 gen start 09:47:34 try 1
+random3 gen end 10:24:35 300/515 (58.3%) successful
+vlS gen start 10:24:36 try 1
+vlS gen end 10:56:36 300/386 (77.7%) successful
+filt30 gen start 10:56:37 try 1
+filt30 gen end 11:37:38 300/547 (54.8%) successful
+vl20 gen start 11:37:39 try 1
+random2 train s1-s4 done 11:54:46
+vl20 gen end 12:13:39 300/459 (65.4%) successful
+GEN_ALL_DONE
+random2 s1 eval 12:30:03 SR=0.5
+random2 s2 eval 12:39:35 SR=0.9
+random2 s3 eval 12:50:34 SR=0.8
+random2 s4 eval 13:04:16 SR=0.64
+random3 train s1-s4 done 13:54:24
+random3 s1 eval 14:11:22 SR=0.48
+random3 s2 eval 14:22:07 SR=0.82
+random3 s3 eval 14:30:27 SR=0.98
+random3 s4 eval 14:42:14 SR=0.74
+vlS train s1-s4 done 15:52:47
+vlS s1 eval 16:07:31 SR=0.62
+vlS s2 eval 16:17:46 SR=0.86
+vlS s3 eval 16:26:03 SR=0.98
+vlS s4 eval 16:34:53 SR=0.94
+filt30 train s1-s4 done 17:50:22
+filt30 s1 eval 18:02:38 SR=0.76
+filt30 s2 eval 18:15:35 SR=0.68
+filt30 s3 eval 18:28:49 SR=0.66
+vl20 train s1-s4 done 19:47:52
+TRAIN_ALL_DONE
+filt30 s4 eval hung at startup (0% CPU since 18:28), driver restarted with hang guard 20:41:27
+filt30 s4 eval 20:46:10 SR=0.82
+vl20 s1 eval 20:49:52 SR=1.0
+vl20 s2 eval 20:53:53 SR=0.98
+vl20 s3 eval 20:57:47 SR=0.98
+vl20 s4 eval 21:01:54 SR=0.88
+EVAL_ALL_DONE

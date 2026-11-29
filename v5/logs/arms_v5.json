@@ -1,0 +1,72 @@
+{
+ "random2": [
+  "L0_Oheavy_J0_demo_0",
+  "L0_Oheavy_J5_demo_0",
+  "L0_Onone_J0_demo_1",
+  "L0_Opartial_J0_demo_2",
+  "L2_Oheavy_J0_demo_0",
+  "L2_Onone_J0_demo_0",
+  "L2_Onone_J0_demo_1",
+  "L2_Onone_J5_demo_0",
+  "L5_Opartial_J0_demo_0",
+  "L5_Opartial_J5_demo_1"
+ ],
+ "random3": [
+  "L0_Onone_J5_demo_1",
+  "L0_Opartial_J5_demo_0",
+  "L0_Opartial_J5_demo_1",
+  "L2_Onone_J0_demo_1",
+  "L2_Onone_J5_demo_0",
+  "L5_Oheavy_J0_demo_1",
+  "L5_Onone_J15_demo_2",
+  "L5_Opartial_J15_demo_0",
+  "L5_Opartial_J15_demo_1",
+  "L5_Opartial_J5_demo_0"
+ ],
+ "vlS": [
+  "L0_Onone_J15_demo_0",
+  "L0_Onone_J5_demo_0",
+  "L2_Onone_J5_demo_0",
+  "L0_Opartial_J5_demo_1",
+  "L0_Opartial_J15_demo_1",
+  "L0_Onone_J0_demo_0",
+  "L0_Onone_J0_demo_1",
+  "L0_Opartial_J0_demo_1",
+  "L0_Opartial_J0_demo_0",
+  "L0_Oheavy_J0_demo_1"
+ ],
+ "filt30": [
+  "L0_Oheavy_J0_demo_1",
+  "L0_Oheavy_J5_demo_0",
+  "L0_Oheavy_J5_demo_1",
+  "L0_Onone_J15_demo_0",
+  "L0_Opartial_J0_demo_2",
+  "L2_Onone_J0_demo_0",
+  "L2_Onone_J5_demo_0",
+  "L2_Opartial_J0_demo_1",
+  "L2_Opartial_J5_demo_1",
+  "L5_Onone_J0_demo_1"
+ ],
+ "vl20": [
+  "L0_Onone_J0_demo_0",
+  "L0_Onone_J0_demo_1",
+  "L0_Onone_J15_demo_0",
+  "L0_Onone_J15_demo_1",
+  "L0_Onone_J5_demo_0",
+  "L0_Onone_J5_demo_1",
+  "L2_Onone_J0_demo_0",
+  "L2_Onone_J0_demo_1",
+  "L2_Onone_J15_demo_0",
+  "L2_Onone_J5_demo_0",
+  "L2_Onone_J5_demo_1",
+  "L2_Onone_J15_demo_1",
+  "L0_Opartial_J5_demo_1",
+  "L0_Opartial_J15_demo_1",
+  "L0_Opartial_J15_demo_0",
+  "L0_Opartial_J0_demo_1",
+  "L0_Opartial_J0_demo_0",
+  "L0_Opartial_J0_demo_2",
+  "L0_Opartial_J5_demo_0",
+  "L2_Opartial_J5_demo_1"
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "vlS": {
+  "name": "z(V)-z(L)-z(S)",
+  "n_policies": 4,
+  "seed_rates": [
+   0.62,
+   0.86,
+   0.98,
+   0.94
+  ],
+  "pooled": 0.85,
+  "ci": [
+   0.7939430617334484,
+   0.892864734123727
+  ]
+ },
+ "vl": {
+  "name": "z(V)-z(L)",
+  "n_policies": 4,
+  "seed_rates": [
+   0.9,
+   1.0,
+   0.92,
+   0.56
+  ],
+  "pooled": 0.845,
+  "ci": [
+   0.7883919410627441,
+   0.8886043148536146
+  ]
+ },
+ "vl20": {
+  "name": "z(V)-z(L), 20 seeds",
+  "n_policies": 4,
+  "seed_rates": [
+   1.0,
+   0.98,
+   0.98,
+   0.88
+  ],
+  "pooled": 0.96,
+  "ci": [
+   0.9230670617058012,
+   0.9795946128493436
+  ]
+ },
+ "random_pooled": {
+  "name": "Random, 3 draws pooled",
+  "n_policies": 12,
+  "seed_rates": [
+   0.96,
+   0.94,
+   0.88,
+   0.94,
+   0.5,
+   0.9,
+   0.8,
+   0.64,
+   0.48,
+   0.82,
+   0.98,
+   0.74
+  ],
+  "pooled": 0.7983333333333333,
+  "ci": [
+   0.7643751645793669,
+   0.8284955485348008
+  ]
+ },
+ "random": {
+  "name": "Random draw #1 (v4)",
+  "n_policies": 4,
+  "seed_rates": [
+   0.96,
+   0.94,
+   0.88,
+   0.94
+  ],
+  "pooled": 0.93,
+  "ci": [
+   0.8859442178331628,
+   0.9578482170770813
+  ]
+ },
+ "random2": {
+  "name": "Random draw #2",
+  "n_policies": 4,
+  "seed_rates": [
+   0.5,
+   0.9,
+   0.8,
+   0.64
+  ],
+  "pooled": 0.71,
+  "ci": [
+   0.6436239464268834,
+   0.7684607310874219
+  ]
+ },
+ "random3": {
+  "name": "Random draw #3",
+  "n_policies": 4,
+  "seed_rates": [
+   0.48,
+   0.82,
+   0.98,
+   0.74
+  ],
+  "pooled": 0.755,
+  "ci": [
+   0.6909563161285153,
+   0.809432220853141
+  ]
+ },
+ "filt30": {
+  "name": "Drop bottom 30% by z(V)-z(L), then random",
+  "n_policies": 4,
+  "seed_rates": [
+   0.76,
+   0.68,
+   0.66,
+   0.82
+  ],
+  "pooled": 0.73,
+  "ci": [
+   0.664564384587978,
+   0.7867664526895944
+  ]
+ },
+ "q_noV": {
+  "name": "q without V: z(S)-z(L)",
+  "n_policies": 4,
+  "seed_rates": [
+   0.8,
+   0.78,
+   0.92,
+   0.4
+  ],
+  "pooled": 0.725,
+  "ci": [
+   0.6593153404748534,
+   0.7822039568619022
+  ]
+ },
+ "oracle": {
+  "name": "Oracle (injected severity)",
+  "n_policies": 4,
+  "seed_rates": [
+   0.8,
+   0.7,
+   0.4,
+   0.98
+  ],
+  "pooled": 0.72,
+  "ci": [
+   0.6540756858222899,
+   0.7776320715736488
+  ]
+ },
+ "smooth": {
+  "name": "Smoothness S",
+  "n_policies": 4,
+  "seed_rates": [
+   0.28,
+   0.84,
+   0.52,
+   0.72
+  ],
+  "pooled": 0.59,
+  "ci": [
+   0.5207633107255152,
+   0.655844408209187
+  ]
+ },
+ "all": {
+  "name": "All 56 seeds",
+  "n_policies": 4,
+  "seed_rates": [
+   0.3,
+   0.58,
+   0.42,
+   0.78
+  ],
+  "pooled": 0.52,
+  "ci": [
+   0.4510366005581654,
+   0.5882095592051018
+  ]
+ },
+ "q": {
+  "name": "TeleopQ q = z(V)-z(L)+z(S)",
+  "n_policies": 4,
+  "seed_rates": [
+   0.94,
+   0.32,
+   0.08,
+   0.42
+  ],
+  "pooled": 0.44,
+  "ci": [
+   0.3729770042058236,
+   0.509284516504375
+  ]
+ },
+ "comparisons": [
+  {
+   "label": "TeleopQ q vs random (3 draws)",
+   "a": "q",
+   "b": "random_pooled",
+   "diff": -0.35833333333333334,
+   "ci": [
+    -0.6516666666666667,
+    -0.013291666666667144
+   ],
+   "verdict": "B better"
+  },
+  {
+   "label": "z(V)-z(L) vs random (3 draws)",
+   "a": "vl",
+   "b": "random_pooled",
+   "diff": 0.046666666666666634,
+   "ci": [
+    -0.16333333333333333,
+    0.22333333333333327
+   ],
+   "verdict": "not resolved (CI includes 0)"
+  },
+  {
+   "label": "z(V)-z(L)-z(S) vs random (3 draws)",
+   "a": "vlS",
+   "b": "random_pooled",
+   "diff": 0.05166666666666664,
+   "ci": [
+    -0.1349999999999999,
+    0.21499999999999997
+   ],
+   "verdict": "not resolved (CI includes 0)"
+  },
+  {
+   "label": "penalizing S vs dropping S",
+   "a": "vlS",
+   "b": "vl",
+   "diff": 0.0050000000000000044,
+   "ci": [
+    -0.21499999999999986,
+    0.235
+   ],
+   "verdict": "not resolved (CI includes 0)"
+  },
+  {
+   "label": "z(V)-z(L)-z(S) vs q (sign of S)",
+   "a": "vlS",
+   "b": "q",
+   "diff": 0.41,
+   "ci": [
+    0.04499999999999993,
+    0.7251249999999982
+   ],
+   "verdict": "A better"
+  },
+  {
+   "label": "z(V)-z(L) vs q",
+   "a": "vl",
+   "b": "q",
+   "diff": 0.40499999999999997,
+   "ci": [
+    0.020000000000000018,
+    0.7349999999999999
+   ],
+   "verdict": "A better"
+  },
+  {
+   "label": "z(V)-z(L) 20 seeds vs random (3 draws)",
+   "a": "vl20",
+   "b": "random_pooled",
+   "diff": 0.16166666666666663,
+   "ci": [
+    0.05166666666666653,
+    0.275
+   ],
+   "verdict": "A better"
+  },
+  {
+   "label": "z(V)-z(L) 20 seeds vs q",
+   "a": "vl20",
+   "b": "q",
+   "diff": 0.52,
+   "ci": [
+    0.17500000000000004,
+    0.8049999999999999
+   ],
+   "verdict": "A better"
+  },
+  {
+   "label": "score as filter vs random",
+   "a": "filt30",
+   "b": "random_pooled",
+   "diff": -0.06833333333333336,
+   "ci": [
+    -0.19833333333333347,
+    0.06333333333333335
+   ],
+   "verdict": "not resolved (CI includes 0)"
+  },
+  {
+   "label": "20 vs 10 seeds (z(V)-z(L))",
+   "a": "vl20",
+   "b": "vl",
+   "diff": 0.11499999999999999,
+   "ci": [
+    -0.03500000000000003,
+    0.30999999999999994
+   ],
+   "verdict": "not resolved (CI includes 0)"
+  },
+  {
+   "label": "H3: adding V to q",
+   "a": "q",
+   "b": "q_noV",
+   "diff": -0.285,
+   "ci": [
+    -0.625,
+    0.10012499999999827
+   ],
+   "verdict": "not resolved (CI includes 0)"
+  },
+  {
+   "label": "smoothness vs random",
+   "a": "smooth",
+   "b": "random_pooled",
+   "diff": -0.20833333333333337,
+   "ci": [
+    -0.4516666666666666,
+    0.02499999999999991
+   ],
+   "verdict": "not resolved (CI includes 0)"
+  }
+ ]
+}
