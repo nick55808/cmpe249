@@ -1,0 +1,67 @@
+q gen start 22:22:27
+q gen end 22:35:50 301/563 (53.5%) successful
+smooth gen start 22:35:51
+q train restarted (normalization race fix) 23:00:10
+smooth gen end 23:01:55 300/890 (33.7%) successful
+random gen start 23:01:56
+q train restarted clean 23:03:41
+random gen end 23:21:57 300/486 (61.7%) successful
+all gen start 23:21:58
+all gen end 23:46:26 300/635 (47.2%) successful
+q_noV gen start 23:46:27
+q train done 00:05:43
+q_noV gen hung at startup (0% CPU since 23:46), restarted 00:43:35
+q_noV gen start 00:43:36
+q_noV gen end 01:06:19 300/588 (51.0%) successful
+vl gen start 01:06:20
+smooth train done 01:07:39
+vl gen end 01:24:20 301/439 (68.6%) successful
+oracle gen start 01:24:21
+oracle gen end 01:43:49 302/463 (65.2%) successful
+GEN_ALL_DONE
+q s1 eval 01:50:19 SR=0.94
+q s2 eval 02:02:39 SR=0.32
+random train done 02:14:47
+smooth s1 eval 02:15:08 SR=0.28
+smooth s2 eval 02:22:38 SR=0.84
+random s1 eval 02:28:48 SR=0.96
+random s2 eval 02:35:17 SR=0.94
+all train done 03:17:02
+all s1 eval 03:30:08 SR=0.3
+all s2 eval 03:39:52 SR=0.58
+q_noV train done 04:19:13
+q_noV s1 eval 04:27:07 SR=0.8
+q_noV s2 eval 04:34:38 SR=0.78
+vl train done 05:20:23
+vl s1 eval 05:27:15 SR=0.9
+vl s2 eval 05:32:39 SR=1.0
+oracle train done 06:21:14
+TRAIN_ALL_DONE
+oracle s1 eval 06:26:36 SR=0.8
+oracle s2 eval 06:32:09 SR=0.7
+EVAL_ALL_DONE
+v4b started: training seeds 3+4 for all arms 07:03:43
+q train s3+s4 done 08:59:14
+smooth train s3+s4 done 08:59:24
+v4b eval driver (re)started 09:25:03 — it had not launched at 07:03
+q s3 eval 09:45:48 SR=0.08
+q s4 eval 10:01:55 SR=0.42
+smooth s3 eval 10:17:08 SR=0.52
+smooth s4 eval 10:29:57 SR=0.72
+random train s3+s4 done 11:01:44
+all train s3+s4 done 11:01:47
+random s3 eval 11:11:52 SR=0.88
+random s4 eval 11:21:25 SR=0.94
+all s3 eval 11:38:15 SR=0.42
+all s4 eval 11:49:30 SR=0.78
+vl train s3+s4 done 13:02:15
+q_noV train s3+s4 done 13:02:23
+q_noV s3 eval 13:08:41 SR=0.92
+q_noV s4 eval 13:20:04 SR=0.4
+vl s3 eval 13:26:13 SR=0.92
+vl s4 eval 13:35:35 SR=0.56
+oracle train s3+s4 done 14:05:43
+TRAIN_B_DONE
+oracle s3 eval 14:14:13 SR=0.4
+oracle s4 eval 14:17:58 SR=0.98
+EVAL_B_DONE

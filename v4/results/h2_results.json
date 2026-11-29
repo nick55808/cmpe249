@@ -1,0 +1,175 @@
+{
+ "random": {
+  "name": "Random 10",
+  "seed_rates": [
+   0.96,
+   0.94,
+   0.88,
+   0.94
+  ],
+  "pooled": 0.93,
+  "ci": [
+   0.8859442178331628,
+   0.9578482170770813
+  ],
+  "spread": 0.07999999999999996
+ },
+ "all": {
+  "name": "All 56 seeds",
+  "seed_rates": [
+   0.3,
+   0.58,
+   0.42,
+   0.78
+  ],
+  "pooled": 0.52,
+  "ci": [
+   0.4510366005581654,
+   0.5882095592051018
+  ],
+  "spread": 0.48000000000000004
+ },
+ "smooth": {
+  "name": "Smoothness S",
+  "seed_rates": [
+   0.28,
+   0.84,
+   0.52,
+   0.72
+  ],
+  "pooled": 0.59,
+  "ci": [
+   0.5207633107255152,
+   0.655844408209187
+  ],
+  "spread": 0.5599999999999999
+ },
+ "q": {
+  "name": "TeleopQ q",
+  "seed_rates": [
+   0.94,
+   0.32,
+   0.08,
+   0.42
+  ],
+  "pooled": 0.44,
+  "ci": [
+   0.3729770042058236,
+   0.509284516504375
+  ],
+  "spread": 0.86
+ },
+ "q_noV": {
+  "name": "TeleopQ without V",
+  "seed_rates": [
+   0.8,
+   0.78,
+   0.92,
+   0.4
+  ],
+  "pooled": 0.725,
+  "ci": [
+   0.6593153404748534,
+   0.7822039568619022
+  ],
+  "spread": 0.52
+ },
+ "vl": {
+  "name": "z(V)-z(L)",
+  "seed_rates": [
+   0.9,
+   1.0,
+   0.92,
+   0.56
+  ],
+  "pooled": 0.845,
+  "ci": [
+   0.7883919410627441,
+   0.8886043148536146
+  ],
+  "spread": 0.43999999999999995
+ },
+ "oracle": {
+  "name": "Oracle (injected severity)",
+  "seed_rates": [
+   0.8,
+   0.7,
+   0.4,
+   0.98
+  ],
+  "pooled": 0.72,
+  "ci": [
+   0.6540756858222899,
+   0.7776320715736488
+  ],
+  "spread": 0.58
+ },
+ "comparisons": [
+  {
+   "label": "H2: TeleopQ vs random",
+   "a": "q",
+   "b": "random",
+   "diff": -0.49000000000000005,
+   "ci": [
+    -0.7749999999999999,
+    -0.1499999999999999
+   ],
+   "verdict": "reversed"
+  },
+  {
+   "label": "H2: TeleopQ vs no curation",
+   "a": "q",
+   "b": "all",
+   "diff": -0.08000000000000002,
+   "ci": [
+    -0.42000000000000004,
+    0.3
+   ],
+   "verdict": "not resolved (CI includes 0)"
+  },
+  {
+   "label": "H2: TeleopQ vs smoothness",
+   "a": "q",
+   "b": "smooth",
+   "diff": -0.14999999999999997,
+   "ci": [
+    -0.5149999999999999,
+    0.24999999999999994
+   ],
+   "verdict": "not resolved (CI includes 0)"
+  },
+  {
+   "label": "H3: adding visibility to TeleopQ",
+   "a": "q",
+   "b": "q_noV",
+   "diff": -0.285,
+   "ci": [
+    -0.63,
+    0.10499999999999998
+   ],
+   "verdict": "not resolved (CI includes 0)"
+  },
+  {
+   "label": "post-v3 arm: z(V)-z(L) vs q",
+   "a": "vl",
+   "b": "q",
+   "diff": 0.40499999999999997,
+   "ci": [
+    0.025000000000000022,
+    0.73
+   ],
+   "verdict": "supported"
+  },
+  {
+   "label": "oracle vs TeleopQ",
+   "a": "oracle",
+   "b": "q",
+   "diff": 0.27999999999999997,
+   "ci": [
+    -0.10999999999999999,
+    0.6399999999999999
+   ],
+   "verdict": "not resolved (CI includes 0)"
+  }
+ ]
+}
