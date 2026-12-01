@@ -22,13 +22,3 @@ grep -c . v3/logs/yield/yield_lane*.csv            # 56 seed rows + 3 headers
 grep -a "successful demos" v3/logs/yield/yield_logs/L0_Oheavy_J0_demo_0.log | tail -1
 grep "done" v3/logs/seed_pool/pool.log | wc -l     # 27
 ```
-
-## Questions to expect
-
-| Question | Answer |
-|---|---|
-| Is H1 real or a statistics trick? | The test was fixed before the data: the interval of ρ(q) − ρ(S) must exclude 0. It does ([0.24, 0.83]). We also report that much of the gap is S being negative, and that latency alone beats q. |
-| Why is smoothness negative? | Survivor bias: under latency/occlusion only calm attempts succeed and become seeds, so degraded seeds look smooth. First seen in v2, confirmed here against measured seed value. |
-| Why not drop S from q now? | Changing the score after seeing the result would be overfitting. It is reported as a finding and becomes a pre-declared variant in v4. |
-| How is "seed value" measured? | Mimic is given one seed alone and attempts ~20 new demos; yield = successes / attempts. |
-| Isn't V just the occlusion label? | V is measured from geometry around the contact moments, not read from the setting; its correlation with yield (0.22) is weaker than the oracle's (0.44). |

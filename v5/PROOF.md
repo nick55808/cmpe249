@@ -21,11 +21,3 @@ grep -h "Successful trials" v5/logs/eval/eval_vl20_*.log                # 50, 49
 grep -h "Successful trials" v5/logs/eval/*.log | wc -l                  # 20
 cd v5 && sha256sum -c logs/files.sha256 | grep -vc ": OK"               # 0
 ```
-
-## Questions to expect
-
-| Question | Answer |
-|---|---|
-| Isn't vl20 cherry-picked? | It was declared in code before v5 ran, with all five arms; it is still a follow-up to v4, and the README says so. |
-| Why pool the random draws? | Each draw is one random sample of 10 seeds; pooling 3 draws (12 policies) estimates what random selection typically gives. |
-| Is +16 points robust? | The bootstrap resamples training seeds and rollouts; the 95% CI [+5, +28] excludes 0. It is one 56-seed pool and one task. |

@@ -29,11 +29,3 @@ grep -h "Successful trials" v6/logs/eval/*.log | wc -l              # 28
 python v6/scripts/tq_v6_analysis.py v6/results/eval.csv /tmp/v6chk  # reproduces the table
 cd v6 && sha256sum -c logs/files.sha256 | grep -vc ": OK"           # 0
 ```
-
-## Questions to expect
-
-| Question | Answer |
-|---|---|
-| Why is clean only 53.5%? | Each arm starts from just 2–3 seed demos of its own condition, not the 10–20 used in v4/v5. Compare arms within v6. |
-| Is the drop caused by latency? | For 250 ms latency, yes with reasonable confidence: the drop is −29 points and the CI excludes 0, and Mimic yield also falls to 27%. For the other arms, the condition is mixed with *which* seed demos were recorded, so smaller differences should not be read as causal. |
-| Why do the jitter arms do best? | Untested hypothesis: small action noise in the seeds acts like noise-injection data augmentation. |

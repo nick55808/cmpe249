@@ -22,12 +22,3 @@ grep -h "Successful trials" v4/logs/eval/*.log | wc -l                 # 28
 zgrep -l "finished run successfully" v4/logs/train/*.gz | wc -l        # 28
 cd v4 && sha256sum -c logs/files.sha256 | grep -vc ": OK"              # 0
 ```
-
-## Questions to expect
-
-| Question | Answer |
-|---|---|
-| Did you pick the arms after seeing results? | No. `tq_v4_select.py` and its seed lists were fixed before the first run; vl was declared on Nov 23 from the v3 result. |
-| Why add training seeds 3–4? | Seeds 1–2 disagreed by up to 62 points. Seeds 3–4 were added for all seven arms equally, not for chosen ones. |
-| Why only the final checkpoint? | Fixed in advance (same as v1). Other checkpoints exist in S3 if a re-test is needed. |
-| Random won. Doesn't that kill the project? | One random draw is one sample; v5 ran two more (71%, 76%). Pooled random is 80%, below vl. |
