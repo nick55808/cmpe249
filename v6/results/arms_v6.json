@@ -1,0 +1,31 @@
+{
+ "clean": [
+  "L0_Onone_J0_demo_0",
+  "L0_Onone_J0_demo_1"
+ ],
+ "lat100": [
+  "L2_Onone_J0_demo_0",
+  "L2_Onone_J0_demo_1"
+ ],
+ "lat250": [
+  "L5_Onone_J0_demo_0",
+  "L5_Onone_J0_demo_1"
+ ],
+ "occP": [
+  "L0_Opartial_J0_demo_0",
+  "L0_Opartial_J0_demo_1",
+  "L0_Opartial_J0_demo_2"
+ ],
+ "occH": [
+  "L0_Oheavy_J0_demo_0",
+  "L0_Oheavy_J0_demo_1"
+ ],
+ "jit5": [
+  "L0_Onone_J5_demo_0",
+  "L0_Onone_J5_demo_1"
+ ],
+ "jit15": [
+  "L0_Onone_J15_demo_0",
+  "L0_Onone_J15_demo_1"
+ ]
+}

@@ -1,0 +1,55 @@
+v6 started 22:01:52
+clean gen start 22:01:53 try 1
+clean gen end 22:14:53 305/420 (72.6%) successful
+lat100 gen start 22:14:53 try 1
+lat100 gen end 22:49:54 301/460 (65.4%) successful
+lat250 gen start 22:49:55 try 1
+lat250 gen end 00:00:55 301/1124 (26.8%) successful
+occP gen start 00:00:57 try 1
+clean train s1-s4 done 00:21:39
+occP gen end 00:38:57 302/478 (63.2%) successful
+occH gen start 00:38:58 try 1
+occH gen end 01:31:59 301/748 (40.2%) successful
+jit5 gen start 01:32:00 try 1
+jit5 gen end 02:10:00 301/480 (62.7%) successful
+jit15 gen start 02:10:01 try 1
+lat100 train s1-s4 done 02:28:24
+jit15 gen end 02:49:02 300/485 (61.9%) successful
+GEN_ALL_DONE
+clean s1 eval 03:04:45 SR=0.52
+clean s2 eval 03:20:06 SR=0.52
+clean s3 eval 03:34:07 SR=0.6
+clean s4 eval 03:49:36 SR=0.5
+lat100 s1 eval 04:05:51 SR=0.4
+lat100 s2 eval 04:13:57 SR=1.0
+lat100 s3 eval 04:23:50 SR=0.9
+lat100 s4 eval 04:35:09 SR=0.72
+lat250 train s1-s4 done 04:35:34
+lat250 s1 eval 04:58:08 SR=0.04
+lat250 s2 eval 05:16:54 SR=0.26
+lat250 s3 eval 05:35:02 SR=0.3
+lat250 s4 eval 05:52:02 SR=0.38
+occP train s1-s4 done 06:37:06
+occP s1 eval 06:54:21 SR=0.44
+occP s2 eval 07:09:45 SR=0.5
+occP s3 eval 07:17:50 SR=1.0
+occP s4 eval 07:25:52 SR=1.0
+occH train s1-s4 done 08:35:18
+occH s1 eval 08:46:20 SR=0.84
+occH s2 eval 08:58:35 SR=0.62
+occH s3 eval try 1 failed/hung, retry 09:38:35
+occH s3 eval 09:50:38 SR=0.74
+occH s4 eval 10:03:26 SR=0.66
+jit5 train s1-s4 done 10:33:31
+jit5 s1 eval 10:43:38 SR=0.92
+jit5 s2 eval 10:51:41 SR=1.0
+jit5 s3 eval 11:00:32 SR=0.94
+jit5 s4 eval 11:08:31 SR=1.0
+jit15 train s1-s4 done 12:30:02
+TRAIN_ALL_DONE
+jit15 s1 eval 12:34:18 SR=0.98
+jit15 s2 eval 12:38:13 SR=0.96
+jit15 s3 eval 12:42:02 SR=0.98
+jit15 s4 eval 12:45:57 SR=0.96
+EVAL_ALL_DONE
+autostop: shutting down 13:47:55
