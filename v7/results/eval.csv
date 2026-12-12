@@ -1,0 +1,9 @@
+arm,train_seed,successes,rollouts,success_rate
+random20,1,14,50,0.28
+random20,2,28,50,0.56
+random20,3,33,50,0.66
+random20,4,29,50,0.58
+lat20,1,44,50,0.88
+lat20,2,48,50,0.96
+lat20,3,26,50,0.52
+lat20,4,49,50,0.98
