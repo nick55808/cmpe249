@@ -1,16 +1,24 @@
-# Cmpe249 - Perception-Aware Teleoperation Data Quality for Imitation Learning
-Created by: Nicholas Bao, Baron Cai, Sai Teja Nomula
+# TeleopQ: Perception-Aware Demonstration Curation for Humanoid Imitation Learning
+Created by: Sai Teja Nomula, Nicholas Bao, Baron Cai — CMPE 249, Fall 2026, San José State University
 
-## Current status (Nov 30, 2026): all experiments complete (v1–v6)
+## Current status (Dec 12, 2026): all experiments complete (v1–v8)
 
 **Result:** selecting 20 seed demonstrations by visibility and latency, z(V) − z(L), before Isaac Lab Mimic amplifies them
-gives a **96% policy success rate**, beating random selection (80% over 3 random draws) by **+16 points, 95% CI [+5, +28]**.
-The originally proposed score q = z(V) − z(L) + z(S) failed (44%), because action smoothness ranks teleoperated demos
-backwards: under latency only slow, cautious attempts succeed.
+gives a **96% policy success rate**. At matched sample size (20 seeds), this beats a dedicated random-selection control
+by **+44 points, 95% CI [+29, +62]** (v7) — closing the seed-count confound in the earlier +16-point estimate against
+pooled smaller random draws. The originally proposed score q = z(V) − z(L) + z(S) failed (44%), because action smoothness
+ranks teleoperated demos backwards: under latency only slow, cautious attempts succeed.
 
 The per-factor ablation (v6) shows that **high latency (250 ms) is the one teleop degradation that hurts the trained policy**
 (24.5% vs 53.5% clean, −29 points [−45, −14]). Heavy occlusion mainly wastes generation compute (Mimic yield 40% vs 73%), and
-jitter does not hurt at all. A learned scorer (gradient boosting) matches the simple z(V) − z(L) rule (ρ = 0.49 vs 0.48).
+jitter does not hurt the policy at all. A learned scorer (gradient boosting, ρ = 0.49) performs about on par with the simple
+rule z(V) − z(L) (ρ = 0.48), both well above the original q (ρ = 0.25).
+
+v8 completes the full baseline set required by the project outline: the 2026 PSD-based smoothness metric and the audit
+paper's kNN typicality scorer, both run as full matched-N=20 curation arms for the first time (previously only computed as
+`scores.csv` diagnostics). Both underperform the project's own score — PSD scores lowest of every N=20 arm (37.0%), even
+below random, a second confirmation (after v3's own smoothness result) that smoothness-type signals rank seeds backwards
+here; the kNN scorer does better (63.5%) but is still resolved worse than z(V) − z(L) (+33 points [+6, +72]).
 
 | Version | What it tested | Key result | Folder (branch) |
 |---|---|---|---|
@@ -18,35 +26,68 @@ jitter does not hurt at all. A learned scorer (gradient boosting) matches the si
 | v2 | Scripted operator with latency and jitter injectors | 250 ms latency drops demo yield to 25.6%; jitter barely matters | [`v2/`](v2/) (`v2`) |
 | v3 | Occlusion injector, 56-seed pool, TeleopQ score vs per-seed yield (H1) | **H1 supported**: ρ(q) − ρ(S) = 0.54 [0.24, 0.83]; smoothness ρ = −0.29 | [`v3/`](v3/) (`v3`) |
 | v4 | 7 seed-selection arms × 4 training seeds × 50 rollouts (H2, H3) | q = **44%**; z(V) − z(L) = 84% (+40 vs q); H3 not resolved | [`v4/`](v4/) (`v4`) |
-| v5 | 3 random draws, z(V) − z(L) − z(S), score as filter, 20-seed selection | z(V) − z(L), 20 seeds = **96%**, +16 [+5, +28] vs random | [`v5/`](v5/) (`v5`) |
-| v6 | Per-factor ablation: 7 single-condition arms (clean, latency 100/250 ms, occlusion partial/heavy, jitter 5/15) × 4 seeds × 50 rollouts; learned scorer | lat250 = **24.5%** vs clean 53.5% (−29 [−45, −14]); occlusion costs yield, not policy; jitter ≈ 97%; learned ≈ rule | [`v6/`](v6/) |
+| v5 | 3 random draws, z(V) − z(L) − z(S), score as filter, 20-seed selection | z(V) − z(L), 20 seeds = **96%**, +16 [+5, +28] vs pooled random | [`v5/`](v5/) (`v5`) |
+| v6 | Per-factor ablation: 7 single-condition arms (clean, latency 100/250 ms, occlusion partial/heavy, jitter 5/15) × 4 seeds × 50 rollouts; learned scorer | lat250 = **24.5%** vs clean 53.5% (−29 [−45, −14]); occlusion costs yield, not policy; jitter ≈ 97%; learned ≈ rule | [`v6/`](v6/) (`v6`) |
+| v7 | Matched-N=20 confound-closing controls: `random20`, `lat20` (latency alone) | **H2 resolved at matched N**: vl20 vs random20 +44 [+29, +62]; lat20 = 83.5% (H3 test vs vl20: −13 [−34, +3], not resolved) | [`v7/`](v7/) (`v7`) |
+| v8 | Completes the required baseline set: `psd20` (2026 PSD metric), `knn20` (audit paper's kNN scorer), matched N=20 | psd20 = **37.0%** (lowest of all N=20 arms); knn20 = **63.5%**; both resolved worse than vl20 | [`v8/`](v8/) (`v8`) |
 
-Every number links to unedited logs and SHA-256 checksums in each folder's `PROOF.md`. Compute: NVIDIA Brev L40S
-(v1–v3) and AWS g6e.2xlarge L40S (v4–v6); Isaac Sim 6.0.1, Isaac Lab 3.0.0, robomimic 0.4.0. Large files (datasets,
-checkpoints) are archived outside git and identified by hash. Architecture and workflow:
-[`docs/TeleopQ_Architecture_Workflow.pdf`](docs/TeleopQ_Architecture_Workflow.pdf).
+Every number in v1–v6 links to unedited logs and SHA-256 checksums in each folder's `PROOF.md`. v7/v8's result tables and
+selection scripts are committed; their raw unedited run logs and checksum manifests are pending re-sync from the archived
+AWS/S3 results (see `COMMAND_LOG.md`) and will be added in a follow-up commit once that archive is pulled. Compute: NVIDIA
+Brev L40S (v1–v3) and AWS g6e.2xlarge L40S (v4–v8); Isaac Sim 6.0.1, Isaac Lab 3.0.0-beta2-post1, robomimic 0.4.0. Large
+files (datasets, checkpoints) are archived outside git and identified by hash. Architecture and workflow:
+[`docs/TeleopQ_Architecture_Workflow.pdf`](docs/TeleopQ_Architecture_Workflow.pdf). Final report: `report/TeleopQ_Final_Report.docx`.
 
 **Limitations:** one task, simulation only, a scripted operator, one 56-seed pool, final checkpoints only. In v6, each
 condition uses its own recorded seed demos, so only large effects (250 ms latency) can be attributed to the factor itself.
-Not delivered from the original proposal: the real-time ROS 2 monitor, camera noise (jitter was studied instead), and the
-stretch factors (resolution, depth, operator mistakes).
+v7's single `random20` draw and v6's single-draw-per-arm design mean neither fully rules out a seed-identity confound on
+top of the training-seed bootstrap (see `analysis/methodology.md`). Not delivered from the original proposal: the real-time
+ROS 2 monitor, camera noise (jitter was studied instead), and the stretch factors (resolution, depth, operator mistakes).
 
-*The sections below are the original project proposal, kept unchanged for reference.*
+## Claim
 
-## Abstract
+A lightweight score of what the teleoperator could perceive while recording a demonstration — object visibility at the moment of contact (V), observation latency (L), and motion smoothness (S) — ranks seed demonstrations by real training value better than smoothness alone, and choosing seeds by it before Isaac Lab Mimic amplification produces better imitation policies at the same data budget.
+
+## Track
+
+**Research** (primary) — a falsifiable experiment on which seed demonstrations are worth amplifying, not a system build. Closest to the course's "VLA robotics" example direction, reframed from "fine-tune a policy for capability" to "diagnose what makes that policy's training data good." Secondary touch: Safety and evaluation (the score is a data-quality monitor for a teleoperation pipeline).
+
+## Core question
+
+Does a perception-based score predict seed demonstration value (H1), does curating by it improve closed-loop policy success at a fixed data budget (H2), and does visibility contribute independently of latency alone (H3)?
+
+## Method summary
+
+- **Simulator:** Isaac Sim 6.0.1 + Isaac Lab 3.0.0-beta2-post1, GR-1 humanoid pick-and-place task, Isaac Lab Mimic for demonstration amplification, BC-RNN (robomimic 0.4.0) for policy training.
+- **Degradation method:** injected into the teleoperator's *perception* during collection (latency as a lagging command tracker, jitter as Gaussian position noise, occlusion as per-step visibility probability) — not into recorded trajectories after the fact. Only three factors are used (latency, occlusion, jitter), not the original proposal's six; see `NOVELTY_AUDIT.md` for why.
+- **Score:** q = z(V) − z(L) + z(S), with the corrected curation score z(V) − z(L) used from v4 onward after v3 showed S has the wrong sign (survivor bias).
+- **Baselines (all required by the reviewer checklist, all run as trained-and-evaluated arms):** random selection, all-seeds, smoothness (SPARC), a 2026 PSD-based smoothness metric, a published kNN typicality scorer, and an oracle.
+
+## Repository layout
+
+- `v1/` … `v8/` — per-version scripts, logs, results, and a version-local README/PROOF (branches of the same name mark the commit where each version landed).
+- `operator/` — the operator-side perception-injection method (latency/jitter/occlusion), canonical implementation and description.
+- `score/` — the V/L/S/q score definition and computation.
+- `experiments/` — the pre-declared seed-selection scripts for every curation arm (v4–v8), one entry per arm set.
+- `analysis/` — the full cross-version results table and the bootstrap/Wilson-CI methodology used throughout.
+- `report/` — the final conference-style report.
+- `docs/` — architecture/workflow diagram export.
+- `COMMAND_LOG.md` — job IDs, instance IDs, and the exact commands behind every run, from v1 onward.
+- `NOVELTY_AUDIT.md`, `LITERATURE_SURVEY.md` — kept current against the literature as the project's own baselines (CUPID, DemInf, the June 2026 audit paper, MoMaGen, the 2026 PSD metric) were identified.
+
+## Project documents
+
+- [Implementation plan (v1–v4)](https://claude.ai/artifact/CGKuoXy8frw7Qiwa7Z2hvd)
+- [Architecture & workflow](https://claude.ai/artifact/QuGkCLZ68P8zGYH4cqcPq4) (also exported as `docs/TeleopQ_Architecture_Workflow.pdf`)
+- [Project outline (course alignment)](https://claude.ai/artifact/Uhmo5U9TWVTZzvX6GT8JAo)
+- Final report: `report/TeleopQ_Final_Report.docx`
+
+## Reproduction
+
+Each version's `README.md` (under `vN/`) gives exact environment versions and the commands to reproduce that version's results, following the same Isaac Sim 6.0.1 / Isaac Lab 3.0.0-beta2-post1 / robomimic 0.4.0 stack throughout. `COMMAND_LOG.md` has the full job/instance history.
+
+## Original proposal abstract (kept for reference)
+
+*The project was substantially narrowed and reframed from this Sep 22 proposal — see `NOVELTY_AUDIT.md` for the full reasoning. Kept here unchanged for reference, per the team's existing convention.*
+
 Humanoid robots are increasingly trained via imitation learning on teleoperated demonstrations, and recent work confirms that demonstration *quality* — not just task success — is a major bottleneck: novice operators produce jerky, inconsistent, or otherwise flawed demonstrations that still "succeed" but poison downstream policy learning. The closest existing system for this problem (DQAF, 2026) scores real operator sessions holistically after the fact, but because real sessions confound many issues at once and have no ground-truth label for *why* a given demonstration is bad, it cannot say which specific factor — latency, camera noise, occlusion, reduced resolution, incorrect depth, or operator error — actually drives policy failure, or by how much. This project uses a simulator (Isaac Sim, or a fallback simulator if setup time proves prohibitive) to generate humanoid manipulation demonstrations with each of these six factors injected independently at controlled, graded severity levels, trains behavior-cloning policies per condition, and measures policy degradation factor-by-factor — producing, for the first time, a ranked, causal picture of which teleoperation-pipeline weaknesses matter most. A ROS 2 pipeline records, scores (rule-based scorer vs. a lightweight learned classifier/vision model), and labels demonstrations in real time on a laptop, and is evaluated against the simulator's ground-truth corruption labels rather than human judgment.
-
-## Why this project
-
-There is a consensus that data quality is the bottleneck in humanoid imitation learning (that premise is well supported — see `LITERATURE_SURVEY.md`), but no existing system isolates *which* quality dimension matters most, because real recorded teleoperation sessions can't cleanly separate "the camera was noisy" from "the operator was clumsy" from "there was 200ms of latency" — they all happen together, uncontrolled. Simulation is what makes the controlled version of this question answerable: it can inject exactly one factor at exactly one severity and hold everything else fixed, which is not possible with real operator recordings. That controlled, causal, per-factor design — rather than a holistic quality score — is this project's specific contribution.
-
-## Alignment with the course-suggested direction
-
-*Track: research*
-
-This project sits closest to the "**VLA robotics**" example from CMPE 249 Lecture 1's "Example research project directions" slide: *"Fine-tune OpenVLA on a small manipulation task or simulated robot."* It reframes that direction from "fine-tune a policy for capability" to "diagnose what makes the training data for that policy good or bad" — same problem space (robot learning from demonstrations on a simulated manipulation task), different question. It also touches the "Safety and evaluation" suggested track, since a ranked, causal understanding of which data-collection failures matter most is directly a safety/reliability question for any team deploying a teleoperation data pipeline at scale.
-
-## Scope
-
-Given how fast a full 6-factor × multi-severity × multi-seed experimental grid grows, the core deliverable is scoped to a smaller subset — a small number of factors (e.g., latency, camera noise, occlusion) at two severity levels each, on one manipulation task — with the remaining factors and severities as a stretch goal once the pipeline is validated end-to-end. "Operator mistakes" is treated separately from the other five sensor-pipeline corruptions, since it requires its own operational definition (scripted deliberate errors vs. an actual human operator instructed to err) before it can be injected in a controlled way (see Novelty & Feasibility Audit).
-

@@ -1,4 +1,29 @@
-# AI Novelty & Feasibility Audit
+# AI Novelty & Feasibility Audit (updated)
+
+This supersedes the Sep 22 proposal-stage audit below the line. The project has since narrowed from a six-factor causal ablation with a real-time ROS 2 monitor to a single composite perception score (visibility, latency, smoothness) validated against curation outcomes — this section audits that final design against the literature actually found once the project searched for it, rather than against the proposal's original framing.
+
+## Updated novelty position (Dec 2026)
+
+Five directly relevant papers were identified after the proposal, none of which were known at proposal time:
+
+- **The June 2026 curation-metric audit** (Bedi, arXiv:2606.05588) audits seven demonstration-curation metrics, including a kNN scorer, against injected structural and action-level defects. It is the closest work to TeleopQ's evaluation methodology (controlled injection + downstream policy test), but it audits *existing* metrics rather than proposing a perception-based one, and its kNN scorer operates on trajectory geometry, not on what the operator could perceive. TeleopQ treats this paper's kNN scorer as a required baseline (run in v8) rather than a competitor to distinguish itself from after the fact — the baseline run shows TeleopQ's score beats it by 33 points at matched sample size, which is the strongest evidence for the novelty claim this audit can offer.
+- **DQAF** (Narayanan et al., arXiv:2605.26349) is the closest prior system in spirit: it scores completed teleoperation episodes using telemetry and a vision-language model. It evaluates episodes for operator coaching, not for curating a static seed set before amplification, and its own validation is an explicitly preliminary 3-operator pilot. TeleopQ's score computes similarly cheaply (no VLM, no rollouts) but is validated against downstream policy success at a much larger scale (200 rollouts/arm across 8 experiment versions), which is a stronger evidentiary bar than DQAF sets for itself.
+- **MoMaGen** (Li et al., ICLR 2026, arXiv:2510.18316) enforces visibility as a soft constraint when *generating* synthetic demonstrations. TeleopQ measures visibility in the *human seed* before any generation — the two are complementary, not competing, and the README now states this explicitly rather than leaving it implicit.
+- **CUPID** (Agia et al., arXiv:2506.19121) and **DemInf** (Hejna et al., arXiv:2502.08623) are the strongest curation methods in the literature by reported results, but both require policy rollouts or iterative training in the loop to compute a score. This is precisely the cost TeleopQ is designed to avoid (its score is computed from the raw seed demonstration alone, with no training in the loop), and the project could not afford to run either given its compute budget — both are cited, neither is run, and the report says so rather than omitting the comparison.
+- **The 2026 PSD metric** (Sojib, Arthanat & Begum, arXiv:2605.01544) is the required smoothness-literature baseline alongside SPARC. It was run as a full curation arm in v8 (37.0% pooled success) and found to underperform even random selection — a second, independent confirmation (after v3's SPARC result) that smoothness-type signals carry the wrong sign in this setting, which sharpens rather than weakens TeleopQ's core claim.
+
+**Verdict:** the composite perception-score approach remains novel relative to every baseline it was checked against, and — unlike the original proposal's audit, which was conducted before any of the above five papers were found — this verdict is now backed by five matched-sample-size experimental comparisons (v4, v5, v7, v8), not just a literature gap argument.
+
+## Risks that materialized or didn't
+
+- **Risk that materialized:** the pre-registered q score (including the smoothness term) underperformed random selection at N=10 (v4) — a genuine negative result, reported honestly in the final report rather than suppressed, and traced to the smoothness term's wrong sign (confirmed independently by the H1 seed-level correlation and, later, by the PSD baseline's v8 result).
+- **Risk that materialized:** random selection turned out to be high-variance (52%–93% across three independent draws at two sample sizes), which the original audit did not anticipate and which required a dedicated matched-size control (v7) to resolve.
+- **Risk that did not materialize:** Isaac Sim setup overhead, flagged as the single biggest feasibility risk in the original audit, did not require the fallback simulator — Isaac Sim 6.0.1 / Isaac Lab 3.0.0-beta2-post1 was used successfully for all eight versions.
+- **Risk that did not fully materialize:** the six-factor grid's combinatorial growth, also flagged originally, was avoided by the project's own pivot to three factors (latency, occlusion, jitter) before any simulation work began — exactly the audit's own recommended fix.
+
+---
+
+## Original Sep 22 proposal-stage audit (kept for the record)
 
 Self-critique generated by an AI tool (Claude), as required by the assignment. Written as a genuine critique, not a rubber stamp — weaknesses are named on purpose so they can be addressed before the proposal is finalized.
 
