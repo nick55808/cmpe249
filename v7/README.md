@@ -9,7 +9,7 @@
 - **Arms** (pre-declared in `scripts/tq_v7_select.py` before any run): `random20` (20 seeds via `numpy.random.default_rng(2030)`, the matched-size random control) and `lat20` (top-20 seeds by `z(-L)` alone — latency only, no visibility, no smoothness).
 - **Pool:** the same 56-seed pool used throughout (`v3/results/scores.csv`).
 - **Pipeline:** identical to v4/v5/v6 — Mimic-generate ~300 demos/arm, BC-RNN × 4 training seeds × 2000 epochs, 50 rollouts/seed (horizon 400, eval seed 101, final checkpoint).
-- **Compute:** AWS `i-09e59233b3b5bede8` (g6e.2xlarge, L40S), same instance and `tq` container reused from v4–v6 (restarted after being stopped since v6 finished). Ran 2026-12-08 02:07:40–06:44:34 UTC (≈4h37m for both arms).
+- **Compute:** AWS `i-09e59233b3b5bede8` (g6e.2xlarge, L40S), same instance and `tq` container reused from v4–v6 (restarted after being stopped since v6 finished). Ran 2026-12-08 02:07:40–06:44:34 UTC (≈4h37m for both arms). Stage times from `progress.txt`: generation done 03:08:42 (≈61 min for 2 arms × 300 demos), training done 06:24:14 (≈196 min; 4 policies per arm trained in parallel), evaluation done 06:44:34 (≈20 min for 400 rollouts). On-demand price of g6e.2xlarge in us-east-2 at the time: $2.24/h.
 
 ## Results (4 training seeds × 50 rollouts = 200 rollouts per arm)
 
