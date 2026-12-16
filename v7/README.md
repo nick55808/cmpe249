@@ -9,7 +9,7 @@
 - **Arms** (pre-declared in `scripts/tq_v7_select.py` before any run): `random20` (20 seeds via `numpy.random.default_rng(2030)`, the matched-size random control) and `lat20` (top-20 seeds by `z(-L)` alone — latency only, no visibility, no smoothness).
 - **Pool:** the same 56-seed pool used throughout (`v3/results/scores.csv`).
 - **Pipeline:** identical to v4/v5/v6 — Mimic-generate ~300 demos/arm, BC-RNN × 4 training seeds × 2000 epochs, 50 rollouts/seed (horizon 400, eval seed 101, final checkpoint).
-- **Compute:** AWS `i-09e59233b3b5bede8` (g6e.2xlarge, L40S), same instance and `tq` container reused from v4–v6 (restarted after being stopped since v6 finished). Ran 2026-12-08 02:07:40–06:44:34 UTC (≈4h37m for both arms). Stage times from `progress.txt`: generation done 03:08:42 (≈61 min for 2 arms × 300 demos), training done 06:24:14 (≈196 min; 4 policies per arm trained in parallel), evaluation done 06:44:34 (≈20 min for 400 rollouts). On-demand price of g6e.2xlarge in us-east-2 at the time: $2.24/h.
+- **Compute:** AWS `i-09e59233b3b5bede8` (g6e.2xlarge, L40S), same instance and `tq` container reused from v4–v6 (restarted after being stopped since v6 finished). Ran 2026-12-08 02:07:40–06:44:34 UTC (≈4h37m for both arms). Per `logs/progress.txt`: Mimic generation 18 min (random20, 300/561 attempts) and 43 min (lat20, 300/505); training and evaluation were pipelined (random20 was evaluated while lat20 trained), so only the end-to-end time is a clean per-arm cost (≈2.3 h/arm). On-demand price of g6e.2xlarge in us-east-2 at the time: $2.24/h.
 
 ## Results (4 training seeds × 50 rollouts = 200 rollouts per arm)
 
@@ -35,7 +35,7 @@ Bootstrap comparisons (resample the 4 training seeds + per-seed rollout binomial
 
 - `scripts/tq_v7_select.py`: arm pre-declaration (below).
 - `results/v7_table.md`, `results/eval.csv`: summary and per-seed results tables (above).
-- **Pending:** unedited run logs (gen/train/eval driver logs, per-seed policy configs) and SHA-256 checksum manifests, matching the standard set by `v4`–`v6`'s `PROOF.md`. These are archived in S3 (`v7/v7_results.tgz`, `v7/v7_datasets.tgz`) but require the AWS session to be reconnected to pull into this repo; will follow in a subsequent commit.
+- **Raw evidence:** unedited run logs (gen/merge/train/eval logs, driver logs, `progress.txt`) are in `logs/`, with a SHA-256 manifest `logs/files.sha256`; archive hashes and a claim-to-log index are in `PROOF.md`.
 
 ```python
 # scripts/tq_v7_select.py — pre-declared Dec 8, 2026, before any v7 run

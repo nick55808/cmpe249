@@ -31,9 +31,8 @@ here; the kNN scorer does better (63.5%) but is still resolved worse than z(V) �
 | v7 | Matched-N=20 confound-closing controls: `random20`, `lat20` (latency alone) | **H2 resolved at matched N**: vl20 vs random20 +44 [+29, +62]; lat20 = 83.5% (H3 test vs vl20: −13 [−34, +3], not resolved) | [`v7/`](v7/) (`v7`) |
 | v8 | Completes the required baseline set: `psd20` (2026 PSD metric), `knn20` (audit paper's kNN scorer), matched N=20 | psd20 = **37.0%** (lowest of all N=20 arms); knn20 = **63.5%**; both resolved worse than vl20 | [`v8/`](v8/) (`v8`) |
 
-Every number in v1–v6 links to unedited logs and SHA-256 checksums in each folder's `PROOF.md`. v7/v8's result tables and
-selection scripts are committed; their raw unedited run logs and checksum manifests are pending re-sync from the archived
-AWS/S3 results (see `COMMAND_LOG.md`) and will be added in a follow-up commit once that archive is pulled. Compute: NVIDIA
+Every number in v1–v8 links to unedited logs and SHA-256 checksums in each folder's `PROOF.md` (for v7/v8 the
+checkpoints were not part of the archived results, so those folders have log and archive hashes but no checkpoint manifest). Compute: NVIDIA
 Brev L40S (v1–v3) and AWS g6e.2xlarge L40S (v4–v8); Isaac Sim 6.0.1, Isaac Lab 3.0.0-beta2-post1, robomimic 0.4.0. Large
 files (datasets, checkpoints) are archived outside git and identified by hash. Architecture and workflow:
 [`docs/TeleopQ_Architecture_Workflow.pdf`](docs/TeleopQ_Architecture_Workflow.pdf). Final report: [`report/TeleopQ_Final_Report.pdf`](report/TeleopQ_Final_Report.pdf).

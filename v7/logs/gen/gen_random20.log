@@ -1,0 +1,1875 @@
+[WARNING] _isaac_sim is present but _isaac_sim/setup_conda_env.sh is missing; Isaac Sim env vars not exported.
+[WARNING] Re-extract the Isaac Sim binary zip if you intend to use the bundled binary.
+[INFO] Using Python: "/workspace/isaaclab/_isaac_sim/python.sh"
+The '--headless' CLI argument is deprecated. Omit '--viz' for default headless. If config visualizers are enabled and you want to force headless, use '--viz none'.
+Loading user config located at: '/isaac-sim/kit/data/Kit/IsaacLab/3.0/user.config.json'
+2026-12-08T02:07:42Z [0ms] [Warning] [omni.ext.plugin] [ext: isaaclab_visualizers] Extensions config 'extension.toml' doesn't exist '/workspace/isaaclab/source/isaaclab_visualizers' or '/workspace/isaaclab/source/isaaclab_visualizers/config'
+2026-12-08T02:07:43Z [1,869ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:44Z [1,940ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:44Z [2,022ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:44Z [2,113ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:44Z [2,215ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:44Z [2,327ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:44Z [2,448ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:44Z [2,580ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:44Z [2,722ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:44Z [2,874ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:45Z [3,036ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:45Z [3,207ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:45Z [3,389ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:45Z [3,581ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:45Z [3,782ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:46Z [3,994ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:46Z [4,216ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:46Z [4,447ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:46Z [4,689ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:47Z [4,940ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:47Z [5,202ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:47Z [5,474ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:47Z [5,755ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:48Z [6,046ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:48Z [6,348ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:48Z [6,659ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:49Z [6,980ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:49Z [7,312ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:49Z [7,654ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:50Z [8,007ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:50Z [8,368ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:50Z [8,740ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:51Z [9,122ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:51Z [9,514ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:51Z [9,916ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:52Z [10,327ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:52Z [10,748ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:53Z [11,180ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+2026-12-08T02:07:53Z [11,621ms] [Warning] [carb.omniclient.plugin]  481: OmniHub: ThreadId(02) Hub encountered error. Trying to reconnect to Hub. retry_reason="Hub failed to launch: Io(\"child exited with exit status: 1 without writing file \\\"/tmp/hub-root-B0EAEB63.config.json\\\"\")"
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796695674.268937     453 descriptor_database.cc:633] File already exists in database: grpc/health/v1/health.proto
+W0000 00:00:1796695674.271990     453 message.cc:301] Protobuf GeneratedMessageFactory: File is already registered: grpc/health/v1/health.proto
+2026-12-08T02:07:54Z [12,880ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+2026-12-08T02:07:55Z [12,933ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX
+[ISAACLAB] AppLauncher initialization complete
+/workspace/isaaclab/_isaac_sim/kit/python/lib/python3.12/site-packages/gymnasium/envs/registration.py:636: UserWarning: [33mWARN: Overriding environment Isaac-Stack-Cube-Franka-IK-Rel-Skillgen-v0 already in registry.[0m
+  logger.warn(f"Overriding environment {new_spec.id} already in registry.")
+/workspace/isaaclab/_isaac_sim/kit/python/lib/python3.12/site-packages/gymnasium/envs/registration.py:636: UserWarning: [33mWARN: Overriding environment Isaac-Stack-Cube-Bin-Franka-IK-Rel-Mimic-v0 already in registry.[0m
+  logger.warn(f"Overriding environment {new_spec.id} already in registry.")
+[INFO]: Parsing configuration from: isaaclab_mimic.envs.pickplace_gr1t2_mimic_env_cfg:PickPlaceGR1T2MimicEnvCfg
+2026-12-08T02:08:14Z [32,416ms] [Warning] [isaaclab.envs.manager_based_env] Seed not set for the environment. The environment creation may not be deterministic.
+2026-12-08T02:08:14Z [32,498ms] [Warning] [isaaclab_physx.physics.physx_manager] TGS solver with enable_external_forces_every_iteration=False may cause noisy velocities.
+[INFO]: Base environment:
+	Environment device    : cpu
+	Environment seed      : None
+	Physics step-size     : 0.008333333333333333
+	Rendering step-size   : 0.016666666666666666
+	Environment step-size : 0.05
+2026-12-08T02:08:14Z [32,499ms] [Warning] [isaaclab.envs.manager_based_env] The render interval (2) is smaller than the decimation (6). Multiple render calls will happen for each environment step. If this is not intended, set the render interval to be equal to the decimation.
+[INFO]: Registered backend 'physx' for factory Articulation.
+[INFO]: Registered backend 'physx' for factory FrameView.
+[INFO]: Registered backend 'physx' for factory RigidObject.
+[INFO]: Physics scene prim path: /physicsScene
+[INFO]: Time taken for scene creation Last: 1.357766 s, Mean: 1.357766 s, Std: 0.000000 s, N: 1
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 20
+	Environment spacing   : 2.5
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : True
+2026-12-08T02:08:16Z [34,127ms] [Warning] [usdrt.population.plugin] Last global time was not created. Did you call setEnableUsdNoticeHandling?
+2026-12-08T02:08:16Z [34,420ms] [Warning] [isaaclab_physx.assets.articulation.articulation] Not all actuators are configured! Total number of actuated joints not equal to number of joints available: 39 != 54.
+[INFO]: Simulation parameters for joints in /World/envs/env_.*/Robot:
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|                                                         Simulation Joint Information (Prim path: /World/envs/env_.*/Robot)                                                        |
++-------+------------------------------+-----------+---------+----------+-----------------+------------------+------------------+-----------------+-----------------+---------------+
+| Index | Name                         | Stiffness | Damping | Armature | Static Friction | Dynamic Friction | Viscous Friction | Position Limits | Velocity Limits | Effort Limits |
++-------+------------------------------+-----------+---------+----------+-----------------+------------------+------------------+-----------------+-----------------+---------------+
+|   0   | left_hip_roll_joint          |  4.4e+03  |  1.777  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.090, 0.790] |      12.150     |     5.000     |
+|   1   | right_hip_roll_joint         |  4.4e+03  |  1.774  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.790, 0.090] |      12.150     |     5.000     |
+|   2   | waist_yaw_joint              |  4.4e+03  |  40.000 |  0.010   |      0.000      |      0.000       |      0.000       | [-1.050, 1.050] |      16.760     |     50.000    |
+|   3   | left_hip_yaw_joint           |  5.1e+03  |  2.027  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.700, 0.700] |      16.760     |     5.000     |
+|   4   | right_hip_yaw_joint          |  5.1e+03  |  2.024  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.700, 0.700] |      16.760     |     5.000     |
+|   5   | waist_pitch_joint            |  4.4e+03  |  40.000 |  0.010   |      0.000      |      0.000       |      0.000       | [-0.520, 1.220] |      16.760     |     50.000    |
+|   6   | left_hip_pitch_joint         |  1.2e+04  |  4.963  |  0.000   |      0.000      |      0.000       |      0.000       | [-1.750, 0.700] |      37.380     |     5.000     |
+|   7   | right_hip_pitch_joint        |  1.2e+04  |  4.948  |  0.000   |      0.000      |      0.000       |      0.000       | [-1.750, 0.700] |      37.380     |     5.000     |
+|   8   | waist_roll_joint             |  4.4e+03  |  40.000 |  0.010   |      0.000      |      0.000       |      0.000       | [-0.700, 0.700] |      16.760     |     50.000    |
+|   9   | left_knee_pitch_joint        |  5.3e+04  |  21.211 |  0.000   |      0.000      |      0.000       |      0.000       | [-0.090, 1.920] |      37.380     |     5.000     |
+|   10  | right_knee_pitch_joint       |  5.3e+04  |  21.206 |  0.000   |      0.000      |      0.000       |      0.000       | [-0.090, 1.920] |      37.380     |     5.000     |
+|   11  | head_roll_joint              |  7.0e+03  |  2.793  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.350, 0.350] |      27.960     |     25.000    |
+|   12  | left_shoulder_pitch_joint    |  4.4e+03  |  40.000 |  0.010   |      0.000      |      0.000       |      0.000       | [-2.790, 1.920] |      9.110      |     38.000    |
+|   13  | right_shoulder_pitch_joint   |  4.4e+03  |  40.000 |  0.010   |      0.000      |      0.000       |      0.000       | [-2.790, 1.920] |      9.110      |     38.000    |
+|   14  | left_ankle_pitch_joint       |  1.6e+04  |  6.453  |  0.000   |      0.000      |      0.000       |      0.000       | [-1.050, 0.520] |      20.320     |     5.000     |
+|   15  | right_ankle_pitch_joint      |  1.6e+04  |  6.453  |  0.000   |      0.000      |      0.000       |      0.000       | [-1.050, 0.520] |      20.320     |     5.000     |
+|   16  | head_pitch_joint             |  2.2e+03  |  0.880  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.870, 0.870] |      27.960     |     25.000    |
+|   17  | left_shoulder_roll_joint     |  4.4e+03  |  40.000 |  0.010   |      0.000      |      0.000       |      0.000       | [-0.570, 2.530] |      9.110      |     38.000    |
+|   18  | right_shoulder_roll_joint    |  4.4e+03  |  40.000 |  0.010   |      0.000      |      0.000       |      0.000       | [-2.530, 0.570] |      9.110      |     38.000    |
+|   19  | left_ankle_roll_joint        |  411.045  |  0.164  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.440, 0.440] |      20.320     |     5.000     |
+|   20  | right_ankle_roll_joint       |  413.172  |  0.165  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.440, 0.440] |      20.320     |     5.000     |
+|   21  | head_yaw_joint               |  2.2e+03  |  0.883  |  0.000   |      0.000      |      0.000       |      0.000       | [-2.710, 2.710] |      27.960     |     25.000    |
+|   22  | left_shoulder_yaw_joint      |  4.4e+03  |  40.000 |  0.010   |      0.000      |      0.000       |      0.000       | [-2.970, 2.970] |      7.330      |     30.000    |
+|   23  | right_shoulder_yaw_joint     |  4.4e+03  |  40.000 |  0.010   |      0.000      |      0.000       |      0.000       | [-2.970, 2.970] |      7.330      |     30.000    |
+|   24  | left_elbow_pitch_joint       |  4.4e+03  |  40.000 |  0.010   |      0.000      |      0.000       |      0.000       | [-2.270, 2.270] |      7.330      |     30.000    |
+|   25  | right_elbow_pitch_joint      |  4.4e+03  |  40.000 |  0.010   |      0.000      |      0.000       |      0.000       | [-2.270, 2.270] |      7.330      |     30.000    |
+|   26  | left_wrist_yaw_joint         |  4.4e+03  |  40.000 |  0.010   |      0.000      |      0.000       |      0.000       | [-2.970, 2.970] |      24.400     |     10.200    |
+|   27  | right_wrist_yaw_joint        |  4.4e+03  |  40.000 |  0.010   |      0.000      |      0.000       |      0.000       | [-2.970, 2.970] |      24.400     |     10.200    |
+|   28  | left_wrist_roll_joint        |  4.4e+03  |  40.000 |  0.010   |      0.000      |      0.000       |      0.000       | [-0.870, 0.960] |      27.960     |     3.950     |
+|   29  | right_wrist_roll_joint       |  4.4e+03  |  40.000 |  0.010   |      0.000      |      0.000       |      0.000       | [-0.960, 0.870] |      27.960     |     3.950     |
+|   30  | left_wrist_pitch_joint       |  4.4e+03  |  40.000 |  0.010   |      0.000      |      0.000       |      0.000       | [-0.610, 0.610] |      27.960     |     3.950     |
+|   31  | right_wrist_pitch_joint      |  4.4e+03  |  40.000 |  0.010   |      0.000      |      0.000       |      0.000       | [-0.610, 0.610] |      27.960     |     3.950     |
+|   32  | L_index_proximal_joint       |  1.7e+04  | 558.480 |  0.000   |      0.000      |      0.000       |      0.000       | [-1.570, 0.000] |      87.266     |    2.0e+03    |
+|   33  | L_middle_proximal_joint      |  1.7e+04  | 558.480 |  0.000   |      0.000      |      0.000       |      0.000       | [-1.570, 0.000] |      87.266     |    2.0e+03    |
+|   34  | L_pinky_proximal_joint       |  1.7e+04  | 558.480 |  0.000   |      0.000      |      0.000       |      0.000       | [-1.570, 0.000] |      87.266     |    2.0e+03    |
+|   35  | L_ring_proximal_joint        |  1.7e+04  | 558.480 |  0.000   |      0.000      |      0.000       |      0.000       | [-1.570, 0.000] |      87.266     |    2.0e+03    |
+|   36  | L_thumb_proximal_yaw_joint   |  1.7e+04  | 558.480 |  0.000   |      0.000      |      0.000       |      0.000       | [-1.740, 0.000] |      87.266     |    2.0e+03    |
+|   37  | R_index_proximal_joint       |  1.7e+04  | 558.480 |  0.000   |      0.000      |      0.000       |      0.000       | [-1.570, 0.000] |      87.266     |    2.0e+03    |
+|   38  | R_middle_proximal_joint      |  1.7e+04  | 558.480 |  0.000   |      0.000      |      0.000       |      0.000       | [-1.570, 0.000] |      87.266     |    2.0e+03    |
+|   39  | R_pinky_proximal_joint       |  1.7e+04  | 558.480 |  0.000   |      0.000      |      0.000       |      0.000       | [-1.570, 0.000] |      87.266     |    2.0e+03    |
+|   40  | R_ring_proximal_joint        |  1.7e+04  | 558.480 |  0.000   |      0.000      |      0.000       |      0.000       | [-1.570, 0.000] |      87.266     |    2.0e+03    |
+|   41  | R_thumb_proximal_yaw_joint   |  1.7e+04  | 558.480 |  0.000   |      0.000      |      0.000       |      0.000       | [-1.740, 0.000] |      87.266     |    2.0e+03    |
+|   42  | L_index_intermediate_joint   |   0.000   |  0.000  |  0.000   |      0.000      |      0.000       |      0.000       | [-2.125, 0.354] |      87.266     |    3.4e+38    |
+|   43  | L_middle_intermediate_joint  |   0.000   |  0.000  |  0.000   |      0.000      |      0.000       |      0.000       | [-2.131, 0.355] |      87.266     |    3.4e+38    |
+|   44  | L_pinky_intermediate_joint   |   0.000   |  0.000  |  0.000   |      0.000      |      0.000       |      0.000       | [-2.127, 0.355] |      87.266     |    3.4e+38    |
+|   45  | L_ring_intermediate_joint    |   0.000   |  0.000  |  0.000   |      0.000      |      0.000       |      0.000       | [-2.153, 0.359] |      87.266     |    3.4e+38    |
+|   46  | L_thumb_proximal_pitch_joint |  1.7e+04  | 558.480 |  0.000   |      0.000      |      0.000       |      0.000       |  [0.000, 1.220] |      87.266     |    2.0e+03    |
+|   47  | R_index_intermediate_joint   |   0.000   |  0.000  |  0.000   |      0.000      |      0.000       |      0.000       | [-2.125, 0.354] |      87.266     |    3.4e+38    |
+|   48  | R_middle_intermediate_joint  |   0.000   |  0.000  |  0.000   |      0.000      |      0.000       |      0.000       | [-2.131, 0.355] |      87.266     |    3.4e+38    |
+|   49  | R_pinky_intermediate_joint   |   0.000   |  0.000  |  0.000   |      0.000      |      0.000       |      0.000       | [-2.127, 0.355] |      87.266     |    3.4e+38    |
+|   50  | R_ring_intermediate_joint    |   0.000   |  0.000  |  0.000   |      0.000      |      0.000       |      0.000       | [-2.153, 0.359] |      87.266     |    3.4e+38    |
+|   51  | R_thumb_proximal_pitch_joint |  1.7e+04  | 558.480 |  0.000   |      0.000      |      0.000       |      0.000       |  [0.000, 1.220] |      87.266     |    2.0e+03    |
+|   52  | L_thumb_distal_joint         |   0.000   |  0.000  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.238, 1.426] |      87.266     |    3.4e+38    |
+|   53  | R_thumb_distal_joint         |   0.000   |  0.000  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.238, 1.426] |      87.266     |    3.4e+38    |
++-------+------------------------------+-----------+---------+----------+-----------------+------------------+------------------+-----------------+-----------------+---------------+
+[INFO]: Time taken for simulation start Last: 0.617488 s, Mean: 0.617488 s, Std: 0.000000 s, N: 1
+[INFO] Command Manager:  <CommandManager> contains 0 active terms.
++------------------------+
+|  Active Command Terms  |
++--------+-------+-------+
+| Index  | Name  |  Type |
++--------+-------+-------+
++--------+-------+-------+
+
+[INFO] Event Manager:  <EventManager> contains 1 active terms.
++-----------------------------------+
+| Active Event Terms in Mode: 'reset' |
++-----------+-----------------------+
+|   Index   | Name                  |
++-----------+-----------------------+
+|     0     | reset_all             |
+|     1     | reset_object          |
++-----------+-----------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 5 active terms.
++--------------------------------------------------+
+|              Active Recorder Terms               |
++-------+------------------------------------------+
+| Index | Name                                     |
++-------+------------------------------------------+
+|   0   | record_initial_state                     |
+|   1   | record_post_step_states                  |
+|   2   | record_pre_step_actions                  |
+|   3   | record_pre_step_flat_policy_observations |
+|   4   | record_post_step_processed_actions       |
++-------+------------------------------------------+
+
+[INFO] Action Manager:  <ActionManager> contains 1 active terms.
++-----------------------------------+
+|  Active Action Terms (shape: 36)  |
++-------+---------------+-----------+
+| Index | Name          | Dimension |
++-------+---------------+-----------+
+|   0   | upper_body_ik |        36 |
++-------+---------------+-----------+
+
+[INFO] Observation Manager: <ObservationManager> contains 1 groups.
++-----------------------------------------------+
+|  Active Observation Terms in Group: 'policy'  |
++---------+------------------------+------------+
+|  Index  | Name                   |   Shape    |
++---------+------------------------+------------+
+|    0    | actions                |   (36,)    |
+|    1    | robot_joint_pos        |   (54,)    |
+|    2    | robot_root_pos         |    (3,)    |
+|    3    | robot_root_rot         |    (4,)    |
+|    4    | object_pos             |    (3,)    |
+|    5    | object_rot             |    (4,)    |
+|    6    | robot_links_state      |  (55, 13)  |
+|    7    | left_eef_pos           |    (3,)    |
+|    8    | left_eef_quat          |    (4,)    |
+|    9    | right_eef_pos          |    (3,)    |
+|    10   | right_eef_quat         |    (4,)    |
+|    11   | hand_joint_state       |   (22,)    |
+|    12   | head_joint_state       |    (3,)    |
+|    13   | object                 |   (13,)    |
++---------+------------------------+------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 0 active terms.
++----------------------------+
+|  Active Termination Terms  |
++--------+-------+-----------+
+| Index  | Name  |  Time Out |
++--------+-------+-----------+
++--------+-------+-----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 0 active terms.
++-----------------------+
+|  Active Reward Terms  |
++-------+------+--------+
+| Index | Name | Weight |
++-------+------+--------+
++-------+------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+[INFO]: Completed setting up the environment...
+Loaded 20 to datagen info pool
+
+************************************************** [K
+1/2 (50.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+9/17 (52.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+12/20 (60.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+13/22 (59.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+20/34 (58.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+21/36 (58.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+22/40 (55.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+23/41 (56.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+26/45 (57.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+29/52 (55.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+29/54 (53.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+31/59 (52.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+31/60 (51.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+34/67 (50.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+35/71 (49.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+36/72 (50.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+40/77 (51.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+40/78 (51.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+41/79 (51.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+42/80 (52.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+43/82 (52.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+46/86 (53.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+49/90 (54.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+49/91 (53.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+50/94 (53.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+50/95 (52.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+51/97 (52.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+52/98 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+52/99 (52.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+52/100 (52.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+53/101 (52.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+53/103 (51.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+53/105 (50.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+54/109 (49.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+55/110 (50.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+57/114 (50.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+57/115 (49.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+58/116 (50.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+59/117 (50.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+60/118 (50.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+61/119 (51.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+61/120 (50.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+63/123 (51.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+63/124 (50.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+64/125 (51.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+64/127 (50.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+65/131 (49.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+65/132 (49.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+66/134 (49.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+67/135 (49.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+68/136 (50.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+68/137 (49.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+69/138 (50.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+69/139 (49.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+70/140 (50.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+71/142 (50.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+72/143 (50.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+73/144 (50.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+73/145 (50.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+73/146 (50.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+74/147 (50.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+75/148 (50.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+77/151 (51.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+78/152 (51.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+78/153 (51.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+79/154 (51.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+79/155 (51.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+79/156 (50.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+81/158 (51.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+82/159 (51.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+82/160 (51.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+82/161 (50.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+83/162 (51.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+84/163 (51.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+85/164 (51.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+86/165 (52.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+86/166 (51.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+86/167 (51.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+86/169 (50.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+86/170 (50.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+87/171 (50.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+88/172 (51.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+88/173 (50.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+89/174 (51.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+89/176 (50.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+90/177 (50.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+91/178 (51.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+92/179 (51.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+93/180 (51.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+93/181 (51.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+94/182 (51.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+95/183 (51.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+95/184 (51.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+95/185 (51.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+95/186 (51.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+96/188 (51.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+97/190 (51.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+97/191 (50.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+97/192 (50.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+98/193 (50.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+100/195 (51.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+101/196 (51.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+101/197 (51.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+102/199 (51.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+103/200 (51.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+104/201 (51.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+105/202 (52.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+106/203 (52.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+107/204 (52.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+107/205 (52.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+108/206 (52.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+108/207 (52.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+109/209 (52.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+110/210 (52.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+110/211 (52.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+111/212 (52.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+112/213 (52.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+112/214 (52.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+113/217 (52.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+114/218 (52.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+115/219 (52.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+116/220 (52.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+117/221 (52.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+118/222 (53.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+118/223 (52.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+119/225 (52.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+120/226 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+120/227 (52.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+122/229 (53.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+123/230 (53.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+123/231 (53.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+123/232 (53.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+123/233 (52.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+123/234 (52.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+126/238 (52.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+126/239 (52.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+127/240 (52.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+127/241 (52.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+128/242 (52.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+129/243 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+130/245 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+131/246 (53.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+131/247 (53.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+133/249 (53.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+135/251 (53.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+135/252 (53.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+135/253 (53.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+137/255 (53.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+138/256 (53.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+138/258 (53.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+139/259 (53.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+139/260 (53.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+140/261 (53.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+141/262 (53.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+142/263 (54.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+142/265 (53.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+142/266 (53.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+142/267 (53.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+144/269 (53.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+146/271 (53.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+147/273 (53.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+147/274 (53.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+147/275 (53.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+148/276 (53.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+149/277 (53.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+149/278 (53.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+149/279 (53.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+150/280 (53.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+151/281 (53.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+152/282 (53.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+152/283 (53.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+153/285 (53.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+153/286 (53.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+154/287 (53.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+155/288 (53.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+157/290 (54.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+157/291 (54.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+157/292 (53.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+159/294 (54.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+160/295 (54.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+161/296 (54.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+162/297 (54.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+162/298 (54.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+163/299 (54.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+164/300 (54.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+164/301 (54.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+165/303 (54.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+166/304 (54.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+166/305 (54.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+166/307 (54.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+166/308 (53.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+166/309 (53.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+166/310 (53.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+166/311 (53.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+167/312 (53.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+168/315 (53.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+169/316 (53.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+170/317 (53.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+170/318 (53.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+171/319 (53.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+172/320 (53.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+173/321 (53.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+173/322 (53.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+174/323 (53.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+175/324 (54.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+176/326 (54.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+176/327 (53.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+177/329 (53.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+178/330 (53.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+178/331 (53.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+179/333 (53.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+180/334 (53.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+181/335 (54.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+181/336 (53.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+182/337 (54.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+182/338 (53.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+183/339 (54.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+183/340 (53.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+184/341 (54.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+184/342 (53.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+185/343 (53.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+185/344 (53.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+186/346 (53.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+186/347 (53.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+186/348 (53.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+186/349 (53.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+186/350 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+186/351 (53.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+187/352 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+187/353 (53.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+187/354 (52.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+187/355 (52.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+187/356 (52.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+187/357 (52.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+187/358 (52.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+189/360 (52.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+189/361 (52.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+190/362 (52.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+190/363 (52.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+191/365 (52.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+192/366 (52.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+193/367 (52.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+193/368 (52.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+193/369 (52.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+193/370 (52.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+193/371 (52.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+194/372 (52.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+195/373 (52.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+196/374 (52.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+196/375 (52.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+197/377 (52.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+198/378 (52.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+199/379 (52.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+200/380 (52.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+200/381 (52.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+200/382 (52.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+200/383 (52.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+200/385 (51.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+201/386 (52.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+202/388 (52.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+203/389 (52.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+204/390 (52.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+205/391 (52.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+206/392 (52.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+206/393 (52.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+207/394 (52.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+208/395 (52.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+208/396 (52.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+208/397 (52.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+208/398 (52.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+208/399 (52.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+209/400 (52.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+210/401 (52.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+211/402 (52.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+212/404 (52.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+213/405 (52.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+213/406 (52.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+213/408 (52.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+213/409 (52.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+213/411 (51.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+214/412 (51.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+214/413 (51.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+215/414 (51.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+216/415 (52.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+216/416 (51.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+216/417 (51.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+217/418 (51.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+218/419 (52.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+219/420 (52.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+220/421 (52.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+221/423 (52.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+221/424 (52.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+221/425 (52.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+221/426 (51.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+221/427 (51.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+221/428 (51.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+222/429 (51.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+222/430 (51.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+224/432 (51.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+224/433 (51.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+224/434 (51.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+225/435 (51.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+226/437 (51.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+227/438 (51.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+227/439 (51.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+228/440 (51.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+230/442 (52.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+230/443 (51.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+230/444 (51.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+230/445 (51.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+230/446 (51.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+232/448 (51.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+233/449 (51.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+235/451 (52.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+235/452 (52.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+235/454 (51.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+236/455 (51.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+237/456 (52.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+238/457 (52.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+239/458 (52.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+239/459 (52.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+240/460 (52.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+241/461 (52.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+242/462 (52.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+243/463 (52.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+244/464 (52.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+245/465 (52.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+245/466 (52.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+246/467 (52.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+246/468 (52.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+247/469 (52.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+248/470 (52.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+249/471 (52.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+249/472 (52.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+250/473 (52.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+250/474 (52.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+252/476 (52.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+252/477 (52.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+252/478 (52.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+252/479 (52.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+253/480 (52.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+253/481 (52.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+253/482 (52.5%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+254/483 (52.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+256/485 (52.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+256/486 (52.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+256/487 (52.6%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+257/488 (52.7%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+258/489 (52.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+260/491 (53.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+261/492 (53.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+261/493 (52.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+261/494 (52.8%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+262/495 (52.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+264/497 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+265/498 (53.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+265/499 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+266/500 (53.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+267/501 (53.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+267/502 (53.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+268/504 (53.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+268/505 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+269/506 (53.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+270/507 (53.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+270/508 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+270/509 (53.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+270/510 (52.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+271/511 (53.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+272/513 (53.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+273/514 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+274/515 (53.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+274/516 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+275/517 (53.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+275/518 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+275/519 (53.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+276/520 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+277/521 (53.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+277/523 (53.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+278/524 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+279/527 (52.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+280/528 (53.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+280/529 (52.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+281/530 (53.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+281/531 (52.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+282/532 (53.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+282/533 (52.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+283/534 (53.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+283/535 (52.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+284/536 (53.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+285/537 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+285/538 (53.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+286/539 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+287/540 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+288/541 (53.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+288/542 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+289/543 (53.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+290/544 (53.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+290/546 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+290/548 (52.9%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+291/549 (53.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+292/551 (53.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+293/552 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+293/553 (53.0%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+294/554 (53.1%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+295/555 (53.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+296/556 (53.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+297/557 (53.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+297/558 (53.2%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+298/559 (53.3%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+299/560 (53.4%) successful demos generated by mimic[K
+************************************************** [K
+
+************************************************** [K
+300/561 (53.5%) successful demos generated by mimic[K
+************************************************** [K
+Reached 300 successes/attempts. Exiting.
+Remaining async tasks cancelled and cleaned up.
+[INFO]: SimulationContext cleared

@@ -38,7 +38,7 @@ Full ranking across every matched-N=20 arm run in this project: **vl20 (96%) > l
 
 - `scripts/tq_v8_select.py`: arm pre-declaration (below), verified against the real `tq_pool_scores.py` source before deploying.
 - `results/v8_table.md`, `results/eval.csv`: summary and the real per-seed results pulled directly off the instance disk.
-- **Pending:** unedited run logs and SHA-256 checksum manifests, matching the `v4`–`v6` standard — archived in S3 (`v8/v8_results.tgz`, `v8/v8_datasets.tgz`, confirmed uploaded via presigned PUT) but require the AWS session to be reconnected to pull into this repo; will follow in a subsequent commit.
+- **Raw evidence:** unedited run logs (gen/merge/train/eval logs, driver logs, `progress.txt`) are in `logs/`, with a SHA-256 manifest `logs/files.sha256`; archive hashes and a claim-to-log index are in `PROOF.md`.
 
 ```python
 # scripts/tq_v8_select.py — pre-declared Dec 12, 2026, before any v8 run
