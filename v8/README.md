@@ -4,7 +4,7 @@
 
 ## Design
 
-- **Arms** (pre-declared in `scripts/tq_v8_select.py` before any run): `psd20` (top-20 seeds by `psd_hf`, the already sign-corrected `-(share of action power above 2 Hz)`, matching the 2026 PSD metric's convention) and `knn20` (top-20 by `knn`, the already sign-corrected `-(mean distance to 3 nearest seeds' object-relative right-hand trajectories)`, matching the audit paper's kNN scorer).
+- **Arms** (pre-declared in `scripts/tq_v8_select.py` before any run): `psd20` (top-20 seeds by `psd_hf`, the already sign-corrected `-(share of action power above 2 Hz)`, a normalized variant of the 2026 PSD metric (Sojib & Begum, arXiv:2605.01544), not the authors' code) and `knn20` (top-20 by `knn`, the already sign-corrected `-(mean distance to 3 nearest seeds' object-relative right-hand trajectories)`, following the audit paper's state-trajectory kNN scorer (Bedi, arXiv:2606.05588), not the author's code).
 - **Pool:** the same 56-seed pool (`v3/results/scores.csv`). Verified locally before deploying: `psd20` spans all three latency levels (L0/L2/L5), confirming it measures something different from `lat20`; `knn20` skews toward L0/L2.
 - **Pipeline:** identical to v4–v7. Mimic gen yield: psd20 300/733 (40.9%), knn20 300/547 (54.8%).
 - **Compute:** AWS `i-09e59233b3b5bede8`, same instance/container as v4–v7. Ran 2026-12-12 09:47:45–14:31:16 UTC (≈4h44m).
@@ -38,6 +38,7 @@ Full ranking across every matched-N=20 arm run in this project: **vl20 (96%) > l
 
 - `scripts/tq_v8_select.py`: arm pre-declaration (below), verified against the real `tq_pool_scores.py` source before deploying.
 - `results/v8_table.md`, `results/eval.csv`: summary and the real per-seed results pulled directly off the instance disk.
+- **Run drivers:** the generation/training/evaluation shell drivers for v8 were adapted from `v5/scripts/run_v5_*.sh` and `start_v5.sh` (same Mimic, BC-RNN and evaluation settings; only the arm names and output folder changed) and deployed directly to the instance; they are not in the run archive. What they executed is recorded step by step in `logs/progress.txt` and the per-step logs.
 - **Raw evidence:** unedited run logs (gen/merge/train/eval logs, driver logs, `progress.txt`) are in `logs/`, with a SHA-256 manifest `logs/files.sha256`; archive hashes and a claim-to-log index are in `PROOF.md`.
 
 ```python

@@ -2,9 +2,9 @@
 
 For each seed demonstration, three signals are computed and standardized (z-scored) across the seed pool:
 
-- **V — visibility at contact.** Object visibility to the operator's camera at the moment of contact, computed geometrically (no rendering required).
-- **L — observation latency.** Measured from operator-command timestamps, not read from the injected setting, to avoid label leakage.
-- **S — motion smoothness.** SPARC (spectral arc length) on the recorded trajectory.
+- **V — visibility at contact.** Mean visible fraction `v_t` (share of the object's 8 bounding-box corners visible from the operator's head, computed geometrically, no rendering) within ±0.5 s (10 steps) of the right hand's grasp and release.
+- **L — observation latency.** Mean age, in steps, of the hand frame the operator acted on, read from the per-step operator log (`frame_age` column) rather than from the condition label.
+- **S — motion smoothness.** SPARC (spectral arc length) of the recorded right-hand speed profile; closer to 0 is smoother, so higher is better.
 
 ## Composite score
 
@@ -24,8 +24,8 @@ This corrected score is referred to as "TeleopQ's score" or "ours" in the final 
 
 ## Additional diagnostics (computed alongside V/L/S from v3 onward, used as literature baselines from v8)
 
-- **psd_hf** = `-(share of action-signal power above 2 Hz)`, matching the sign convention of the 2026 PSD metric (Sojib, Arthanat & Begum, arXiv:2605.01544) — higher is smoother.
-- **knn** = `-(mean distance to the 3 nearest seeds' object-relative right-hand trajectories)`, matching the audit paper's kNN typicality scorer (Bedi, arXiv:2606.05588) — higher is more typical.
+- **psd_hf** = `-(share of right-wrist command power above 2 Hz)` — higher is smoother. A normalized, PSD-based variant of the 2026 PSD metric (Sojib & Begum, arXiv:2605.01544), which uses the total spectral power of the end-effector position; this is our implementation, not the authors' code.
+- **knn** = `-(mean Euclidean distance to the 3 nearest seeds' object-relative right-hand trajectories, each resampled to 50 points)` — higher is more typical. Follows the state-trajectory kNN scorer audited by Bedi (arXiv:2606.05588); our implementation, not the author's code.
 
 ## Canonical implementation
 

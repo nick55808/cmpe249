@@ -35,6 +35,7 @@ Bootstrap comparisons (resample the 4 training seeds + per-seed rollout binomial
 
 - `scripts/tq_v7_select.py`: arm pre-declaration (below).
 - `results/v7_table.md`, `results/eval.csv`: summary and per-seed results tables (above).
+- **Run drivers:** the generation/training/evaluation shell drivers for v7 were adapted from `v5/scripts/run_v5_*.sh` and `start_v5.sh` (same Mimic, BC-RNN and evaluation settings; only the arm names and output folder changed) and deployed directly to the instance; they are not in the run archive. What they executed is recorded step by step in `logs/progress.txt` and the per-step logs.
 - **Raw evidence:** unedited run logs (gen/merge/train/eval logs, driver logs, `progress.txt`) are in `logs/`, with a SHA-256 manifest `logs/files.sha256`; archive hashes and a claim-to-log index are in `PROOF.md`.
 
 ```python
