@@ -1,4 +1,4 @@
-# TeleopQ v7 — evidence index
+# TeleopQ v7, evidence index
 
 All logs in `logs/` are copied unedited from the AWS GPU machine (g6e.2xlarge, NVIDIA L40S) via the run archive `v7_results.tgz`; training logs are gzip-compressed. `logs/files.sha256` covers every file in `logs/`. The full archives are kept outside git (S3 bucket and the project's Drive upload folder) and are identified by:
 

@@ -1,4 +1,4 @@
-# TeleopQ v4 — Curation arms and policy success (H2, H3)
+# TeleopQ v4. Curation arms and policy success (H2, H3)
 
 **Question (H2):** if seeds are selected by the TeleopQ score before Isaac Lab Mimic amplifies them, does the trained
 policy succeed more often? **(H3):** does the visibility term add value?

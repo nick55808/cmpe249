@@ -150,7 +150,7 @@ Learned (grad.\ boosting, out-of-fold) & 0.49 & [0.25, 0.67] \\
 \end{tabular}
 \end{table}
 
-The pre-registered test $\rho(q)-\rho(S)=0.54$ [0.24, 0.83] excludes zero, so \textbf{H1 is supported}. The table also shows the problem with $q$: smoothness alone is \emph{negatively} correlated with yield. Under degraded perception only calm attempts succeed and get recorded, so the surviving seeds from bad conditions look smooth. In a 20-demo latency test ($K=0.3$), SPARC improved from $-6.32$ to $-4.35$ as latency rose from 0 to 250\,ms while collection yield fell from 76.9\% to 12.0\%. A learned scorer (gradient boosting on $V$, $L$, $S$, PSD, $k$NN and episode statistics, out-of-fold) does not beat the two-term rule: $\rho$ difference $+0.01$ [$-0.20$, $+0.21$].
+The pre-registered test $\rho(q)-\rho(S)=0.54$ [0.24, 0.83] excludes zero, so H1 is supported. The table also shows the problem with $q$: smoothness alone is \emph{negatively} correlated with yield. Under degraded perception only calm attempts succeed and get recorded, so the surviving seeds from bad conditions look smooth. In a 20-demo latency test ($K=0.3$), SPARC improved from $-6.32$ to $-4.35$ as latency rose from 0 to 250\,ms while collection yield fell from 76.9\% to 12.0\%. A learned scorer (gradient boosting on $V$, $L$, $S$, PSD, $k$NN and episode statistics, out-of-fold) does not beat the two-term rule: $\rho$ difference $+0.01$ [$-0.20$, $+0.21$].
 
 \subsection{H2: does curation improve the policy at a fixed seed count?}
 \label{sec:h2}
@@ -192,7 +192,7 @@ $N$ & Arm & Success & 95\% CI \\
 
 \textbf{Round 1 ($N=10$).} The pre-registered $q$ was worse than the first random draw ($-49$ points [$-77$, $-15$]), so H2 is \emph{not} supported for $q$. Removing the smoothness term (\zvl{}: $+40$ [$+3$, $+73$] over $q$) or flipping its sign ($+41$ [$+4$, $+73$]) recovered the loss, confirming that $S$ was the cause. The first random draw (93\%) was the best $N=10$ arm, but two further random draws scored 71\% and 76\%, so it was a lucky draw. Meanwhile, training on all 56 seeds gave only 52\%: more seeds, including badly degraded ones, did not help.
 
-\textbf{Round 2 ($N=20$).} To separate better selection from more or luckier data, we pre-declared a matched random arm and a latency-only arm, then added the two literature baselines. Fig.~\ref{fig:n20} and Table~\ref{tab:boot} summarize the result. \textbf{\zvl{} beats a matched random draw by $+44$ points [$+29$, $+62$]}, the PSD baseline by $+59$ [$+34$, $+81$] and the $k$NN baseline by $+33$ [$+6$, $+72$]. Neither literature baseline is resolved better than random. \textbf{H2 is supported for the corrected score.} The seed count alone does not explain the gain: \texttt{vl20} vs.\ \zvl{} at $N=10$ is $+12$ [$-4$, $+31$], not resolved, while \texttt{random20} is resolved \emph{worse} than the pooled $N=10$ random draws ($-28$ [$-47$, $-10$]).
+\textbf{Round 2 ($N=20$).} To separate better selection from more or luckier data, we pre-declared a matched random arm and a latency-only arm, then added the two literature baselines. Fig.~\ref{fig:n20} and Table~\ref{tab:boot} summarize the result. \zvl{} beats a matched random draw by $+44$ points [$+29$, $+62$], the PSD baseline by $+59$ [$+34$, $+81$] and the $k$NN baseline by $+33$ [$+6$, $+72$]. Neither literature baseline is resolved better than random. H2 is therefore supported for the corrected score, though not for the pre-registered one. The seed count alone does not explain the gain: \texttt{vl20} vs.\ \zvl{} at $N=10$ is $+12$ [$-4$, $+31$], not resolved, while \texttt{random20} is resolved \emph{worse} than the pooled $N=10$ random draws ($-28$ [$-47$, $-10$]).
 
 \begin{figure}[t]
 \centering
@@ -254,7 +254,7 @@ Comparison & Diff.\ [95\% CI] & Verdict \\
 \end{table}
 
 \subsection{H3: does visibility add value beyond latency?}
-The cleanest test is \texttt{lat20} (latency only) vs.\ \texttt{vl20} (visibility and latency): $-13$ points [$-34$, $+3$]. The point estimate favors adding $V$ but the interval includes zero. The $N=10$ test ($q$ vs.\ $q$ without $V$: $-28$ [$-63$, $+10$]) is also unresolved and is confounded by the wrong-signed $S$ term in both arms. At the seed level $V$ alone correlates only weakly with yield (Table~\ref{tab:h1}). \textbf{H3 remains open.}
+The most direct test is \texttt{lat20} (latency only) vs.\ \texttt{vl20} (visibility and latency): $-13$ points [$-34$, $+3$]. The point estimate favors adding $V$ but the interval includes zero. The $N=10$ test ($q$ vs.\ $q$ without $V$: $-28$ [$-63$, $+10$]) is also unresolved and is confounded by the wrong-signed $S$ term in both arms. At the seed level $V$ alone correlates only weakly with yield (Table~\ref{tab:h1}). H3 remains open.
 
 \subsection{Per-factor ablation}
 To isolate each degradation, seven arms were built from the seeds of a single condition each (2--3 seeds per arm; clean uses 2), amplified to about 300 demonstrations and evaluated with the same protocol (Table~\ref{tab:ablation}, Fig.~\ref{fig:ablation}). These arms are compared only with each other: their small seed sets make absolute success lower than in Table~\ref{tab:h2}.
@@ -306,7 +306,7 @@ Jitter 15\,mm & 300/485 & 97.0 [93.6, 98.6] & $+43.5$ [$+35$, $+52$] \\
 \label{fig:ablation}
 \end{figure}
 
-Only one effect is both large and attributable: \textbf{250\,ms latency collapses policy success} (24.5\%), resolved worse than clean and than 100\,ms latency ($-51$ [$-76$, $-24$]). At a five-step delay the operator's correction loop oscillates, and generation needed 1124 attempts for 301 demonstrations (2.7$\times$ the attempts per kept demonstration of the clean arm). Heavy occlusion also cuts yield (40.2\%), but Mimic keeps only successful demonstrations, so it costs generation compute rather than policy quality. The jitter arms score highest; because each arm uses one fixed draw of 2--3 seeds, this ranking may reflect which seeds were drawn rather than a benefit of jitter (Sec.~\ref{sec:failures}).
+The one effect that is both large and attributable is the drop under 250\,ms latency: policy success falls to 24.5\%, resolved worse than clean and than 100\,ms latency ($-51$ [$-76$, $-24$]). At a five-step delay the operator's correction loop oscillates, and generation needed 1124 attempts for 301 demonstrations (2.7$\times$ the attempts per kept demonstration of the clean arm). Heavy occlusion also cuts yield (40.2\%), but Mimic keeps only successful demonstrations, so it costs generation compute rather than policy quality. The jitter arms score highest; because each arm uses one fixed draw of 2--3 seeds, this ranking may reflect which seeds were drawn rather than a benefit of jitter (Sec.~\ref{sec:failures}).
 
 \subsection{System cost}
 Table~\ref{tab:cost} gives the measured cost of the two $N=20$ runs (\texttt{random20}/\texttt{lat20} and \texttt{psd20}/\texttt{knn20}), taken from their logged stage timestamps on one AWS g6e.2xlarge instance (NVIDIA L40S 46\,GB, 8 vCPU, 64\,GB RAM, \$2.24/h on demand). Seed scoring reads only the recorded HDF5 files and operator logs: it needs no simulation, rendering or policy, whereas CUPID and DemInf need trained models and, for CUPID, evaluation rollouts. Seed quality also changes generation cost: 250\,ms-latency seeds needed 2.7$\times$ as many Mimic attempts per kept demonstration as clean seeds.
@@ -337,7 +337,7 @@ Storage per demonstration & $\approx$0.5 MB \\
 % ====================== 5. FAILURES / LIMITATIONS ======================
 \section{Failure Analysis, Negative Results and Limitations}
 \label{sec:failures}
-\textbf{Negative result: the pre-registered score.} $q$ passed its pre-registered H1 test yet produced the worst $N=10$ policy (44\%). Smoothness rewards seeds that survived bad perception by moving cautiously, the opposite of what curation needs. The same mechanism explains why the PSD baseline is the weakest $N=20$ arm (37\%). Smoothness-based curation~\cite{rinse,psdmetric} should therefore be checked for survivor bias whenever demonstrations are filtered by success before scoring.
+\textbf{Negative result: the pre-registered score.} $q$ passed its pre-registered H1 test yet produced the worst $N=10$ policy (44\%). Under poor perception, only cautious and therefore smooth attempts succeed, so smoothness ends up favoring seeds from the worst conditions. The same mechanism explains why the PSD baseline is the weakest $N=20$ arm (37\%). Smoothness-based curation~\cite{rinse,psdmetric} should therefore be checked for survivor bias whenever demonstrations are filtered by success before scoring.
 
 \textbf{Random baselines are high-variance.} Four random draws ranged from 52\% to 93\%. A single random draw is not a reliable baseline; we report every draw and use matched-$N$ comparisons.
 

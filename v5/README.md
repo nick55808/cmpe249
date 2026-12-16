@@ -1,4 +1,4 @@
-# TeleopQ v5 — Follow-ups: random baseline, sign of smoothness, filter, larger set
+# TeleopQ v5. Follow-ups: random baseline, sign of smoothness, filter, larger set
 
 **Questions after v4:** was v4's random result (93%) typical? Does penalizing smoothness help? Does the score work as a
 filter? Does selecting more seeds help?

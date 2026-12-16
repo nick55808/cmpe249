@@ -1,4 +1,4 @@
-# TeleopQ v1 — Baseline reproduction report
+# TeleopQ v1. Baseline reproduction report
 
 **Goal:** reproduce NVIDIA's documented Isaac Lab Mimic → robomimic BC pipeline on the Fourier GR-1 humanoid
 and record a reference success rate before any TeleopQ research code is added (course step: *Reproduce*).

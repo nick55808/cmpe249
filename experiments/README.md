@@ -4,11 +4,11 @@ Every curation arm in this project is pre-declared by a small `tq_vN_select.py` 
 
 | Script | Folder | Arms selected |
 |---|---|---|
-| `tq_v4_select.py` | `v4/scripts/` | `q`, `smoothness`, `all` (56 seeds), `q_noV` (TeleopQ without visibility), `oracle`, `random` — 10 seeds each (56 for all-seeds) |
+| `tq_v4_select.py` | `v4/scripts/` | `q`, `smoothness`, `all` (56 seeds), `q_noV` (TeleopQ without visibility), `oracle`, `random`; 10 seeds each (56 for all-seeds) |
 | `tq_v5_select.py` | `v5/scripts/` | random draw #2 (`rng=2027`), random draw #3 (`rng=2028`), `z(V)-z(S)-z(L)`, filter-bottom-30%-then-random (`rng=2029`), `vl20` = z(V)-z(L) top-20 |
-| `tq_v6_select.py` | `v6/scripts/` | `clean`, `lat100`, `lat250`, `occP`, `occH`, `jit5`, `jit15` — single-factor arms drawn from the existing pool by condition tag, not by score |
+| `tq_v6_select.py` | `v6/scripts/` | `clean`, `lat100`, `lat250`, `occP`, `occH`, `jit5`, `jit15`; single-factor arms drawn from the existing pool by condition tag, not by score |
 | `tq_v7_select.py` | `v7/scripts/` | `random20` (`rng=2030`, matched-size control), `lat20` (top-20 by `z(-L)` alone) |
-| `tq_v8_select.py` | `v8/scripts/` | `psd20` (top-20 by `psd_hf`), `knn20` (top-20 by `knn`) — the two literature baselines promised by the project outline but never run as full arms before v8 |
+| `tq_v8_select.py` | `v8/scripts/` | `psd20` (top-20 by `psd_hf`), `knn20` (top-20 by `knn`); the two literature baselines promised by the project outline but never run as full arms before v8 |
 
 `tq_v8_select.py` in full, as a representative example of the convention (identical style to v4–v7):
 

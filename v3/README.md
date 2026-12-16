@@ -1,4 +1,4 @@
-# TeleopQ v3 — Seed score and H1
+# TeleopQ v3. Seed score and H1
 
 **Question (H1):** does the TeleopQ score of a seed demonstration predict how useful that seed really is, better than
 action smoothness alone?

@@ -1,11 +1,11 @@
 # TeleopQ: Perception-Aware Demonstration Curation for Humanoid Imitation Learning
-Created by: Sai Teja Nomula, Nicholas Bao, Baron Cai — CMPE 249, Fall 2026, San José State University
+Created by: Sai Teja Nomula, Nicholas Bao, Baron Cai. CMPE 249, Fall 2026, San José State University
 
 ## Current status (Dec 12, 2026): all experiments complete (v1–v8)
 
 **Result:** selecting 20 seed demonstrations by visibility and latency, z(V) − z(L), before Isaac Lab Mimic amplifies them
 gives a **96% policy success rate**. At matched sample size (20 seeds), this beats a dedicated random-selection control
-by **+44 points, 95% CI [+29, +62]** (v7) — closing the seed-count confound in the earlier +16-point estimate against
+by **+44 points, 95% CI [+29, +62]** (v7), closing the seed-count confound in the earlier +16-point estimate against
 pooled smaller random draws. The originally proposed score q = z(V) − z(L) + z(S) failed (44%), because action smoothness
 ranks teleoperated demos backwards: under latency only slow, cautious attempts succeed.
 
@@ -16,7 +16,7 @@ rule z(V) − z(L) (ρ = 0.48), both well above the original q (ρ = 0.25).
 
 v8 completes the full baseline set required by the project outline: the 2026 PSD-based smoothness metric and the audit
 paper's kNN typicality scorer, both run as full matched-N=20 curation arms for the first time (previously only computed as
-`scores.csv` diagnostics). Both underperform the project's own score — PSD scores lowest of every N=20 arm (37.0%), even
+`scores.csv` diagnostics). Both underperform the project's own score. PSD scores lowest of every N=20 arm (37.0%), even
 below random, a second confirmation (after v3's own smoothness result) that smoothness-type signals rank seeds backwards
 here; the kNN scorer does better (63.5%) but is still resolved worse than z(V) − z(L) (+33 points [+6, +72]).
 
@@ -45,11 +45,11 @@ ROS 2 monitor, camera noise (jitter was studied instead), and the stretch factor
 
 ## Claim
 
-A lightweight score of what the teleoperator could perceive while recording a demonstration — object visibility at the moment of contact (V), observation latency (L), and motion smoothness (S) — ranks seed demonstrations by real training value better than smoothness alone, and choosing seeds by it before Isaac Lab Mimic amplification produces better imitation policies at the same data budget.
+A lightweight score of what the teleoperator could perceive while recording a demonstration (object visibility at the moment of contact V, observation latency L, and motion smoothness S) ranks seed demonstrations by real training value better than smoothness alone, and choosing seeds by it before Isaac Lab Mimic amplification produces better imitation policies at the same data budget.
 
 ## Track
 
-**Research** (primary) — a falsifiable experiment on which seed demonstrations are worth amplifying, not a system build. Closest to the course's "VLA robotics" example direction, reframed from "fine-tune a policy for capability" to "diagnose what makes that policy's training data good." Secondary touch: Safety and evaluation (the score is a data-quality monitor for a teleoperation pipeline).
+**Research** (primary), a falsifiable experiment on which seed demonstrations are worth amplifying, not a system build. Closest to the course's "VLA robotics" example direction, reframed from "fine-tune a policy for capability" to "diagnose what makes that policy's training data good." Secondary touch: Safety and evaluation (the score is a data-quality monitor for a teleoperation pipeline).
 
 ## Core question
 
@@ -58,21 +58,21 @@ Does a perception-based score predict seed demonstration value (H1), does curati
 ## Method summary
 
 - **Simulator:** Isaac Sim 6.0.1 + Isaac Lab 3.0.0-beta2-post1, GR-1 humanoid pick-and-place task, Isaac Lab Mimic for demonstration amplification, BC-RNN (robomimic 0.4.0) for policy training.
-- **Degradation method:** injected into the teleoperator's *perception* during collection (latency as a lagging command tracker, jitter as Gaussian position noise, occlusion as per-step visibility probability) — not into recorded trajectories after the fact. Only three factors are used (latency, occlusion, jitter), not the original proposal's six; see `NOVELTY_AUDIT.md` for why.
+- **Degradation method:** injected into the teleoperator's *perception* during collection (latency as a lagging command tracker, jitter as Gaussian position noise, occlusion as per-step visibility probability), not into recorded trajectories after the fact. Only three factors are used (latency, occlusion, jitter), not the original proposal's six; see `NOVELTY_AUDIT.md` for why.
 - **Score:** q = z(V) − z(L) + z(S), with the corrected curation score z(V) − z(L) used from v4 onward after v3 showed S has the wrong sign (survivor bias).
 - **Baselines (all required by the reviewer checklist, all run as trained-and-evaluated arms):** random selection, all-seeds, smoothness (SPARC), a 2026 PSD-based smoothness metric, a published kNN typicality scorer, and an oracle.
 
 ## Repository layout
 
-- `v1/` … `v8/` — per-version scripts, logs, results, and a version-local README/PROOF (branches of the same name mark the commit where each version landed).
-- `operator/` — the operator-side perception-injection method (latency/jitter/occlusion), canonical implementation and description.
-- `score/` — the V/L/S/q score definition and computation.
-- `experiments/` — the pre-declared seed-selection scripts for every curation arm (v4–v8), one entry per arm set.
-- `analysis/` — the full cross-version results table and the bootstrap/Wilson-CI methodology used throughout.
-- `report/` — the final conference-style report.
-- `docs/` — architecture/workflow diagram export.
-- `COMMAND_LOG.md` — job IDs, instance IDs, and the exact commands behind every run, from v1 onward.
-- `NOVELTY_AUDIT.md`, `LITERATURE_SURVEY.md` — kept current against the literature as the project's own baselines (CUPID, DemInf, the June 2026 audit paper, MoMaGen, the 2026 PSD metric) were identified.
+- `v1/` … `v8/`, per-version scripts, logs, results, and a version-local README/PROOF (branches of the same name mark the commit where each version landed).
+- `operator/`, the operator-side perception-injection method (latency/jitter/occlusion), canonical implementation and description.
+- `score/`, the V/L/S/q score definition and computation.
+- `experiments/`, the pre-declared seed-selection scripts for every curation arm (v4–v8), one entry per arm set.
+- `analysis/`, the full cross-version results table and the bootstrap/Wilson-CI methodology used throughout.
+- `report/`, the final conference-style report.
+- `docs/`, architecture/workflow diagram export.
+- `COMMAND_LOG.md`, job IDs, instance IDs, and the exact commands behind every run, from v1 onward.
+- `NOVELTY_AUDIT.md`, `LITERATURE_SURVEY.md`, kept current against the literature as the project's own baselines (CUPID, DemInf, the June 2026 audit paper, MoMaGen, the 2026 PSD metric) were identified.
 
 ## Project documents
 
@@ -85,6 +85,6 @@ Each version's `README.md` (under `vN/`) gives exact environment versions and th
 
 ## Original proposal abstract (kept for reference)
 
-*The project was substantially narrowed and reframed from this Sep 22 proposal — see `NOVELTY_AUDIT.md` for the full reasoning. Kept here unchanged for reference, per the team's existing convention.*
+*The project was substantially narrowed and reframed from this Sep 22 proposal; see `NOVELTY_AUDIT.md` for the full reasoning. Kept here unchanged for reference, per the team's existing convention.*
 
-Humanoid robots are increasingly trained via imitation learning on teleoperated demonstrations, and recent work confirms that demonstration *quality* — not just task success — is a major bottleneck: novice operators produce jerky, inconsistent, or otherwise flawed demonstrations that still "succeed" but poison downstream policy learning. The closest existing system for this problem (DQAF, 2026) scores real operator sessions holistically after the fact, but because real sessions confound many issues at once and have no ground-truth label for *why* a given demonstration is bad, it cannot say which specific factor — latency, camera noise, occlusion, reduced resolution, incorrect depth, or operator error — actually drives policy failure, or by how much. This project uses a simulator (Isaac Sim, or a fallback simulator if setup time proves prohibitive) to generate humanoid manipulation demonstrations with each of these six factors injected independently at controlled, graded severity levels, trains behavior-cloning policies per condition, and measures policy degradation factor-by-factor — producing, for the first time, a ranked, causal picture of which teleoperation-pipeline weaknesses matter most. A ROS 2 pipeline records, scores (rule-based scorer vs. a lightweight learned classifier/vision model), and labels demonstrations in real time on a laptop, and is evaluated against the simulator's ground-truth corruption labels rather than human judgment.
+Humanoid robots are increasingly trained via imitation learning on teleoperated demonstrations, and recent work confirms that demonstration *quality*, not just task success, is a major bottleneck: novice operators produce jerky, inconsistent, or otherwise flawed demonstrations that still "succeed" but poison downstream policy learning. The closest existing system for this problem (DQAF, 2026) scores real operator sessions holistically after the fact, but because real sessions confound many issues at once and have no ground-truth label for *why* a given demonstration is bad, it cannot say which specific factor, latency, camera noise, occlusion, reduced resolution, incorrect depth, or operator error, actually drives policy failure, or by how much. This project uses a simulator (Isaac Sim, or a fallback simulator if setup time proves prohibitive) to generate humanoid manipulation demonstrations with each of these six factors injected independently at controlled, graded severity levels, trains behavior-cloning policies per condition, and measures policy degradation factor-by-factor, producing, for the first time, a ranked, causal picture of which teleoperation-pipeline weaknesses matter most. A ROS 2 pipeline records, scores (rule-based scorer vs. a lightweight learned classifier/vision model), and labels demonstrations in real time on a laptop, and is evaluated against the simulator's ground-truth corruption labels rather than human judgment.

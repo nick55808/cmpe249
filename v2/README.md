@@ -1,4 +1,4 @@
-# TeleopQ v2 — Scripted operator and degradation injectors
+# TeleopQ v2. Scripted operator and degradation injectors
 
 **Goal:** create demonstrations whose quality problems are *known exactly*, by degrading what a scripted
 teleoperator perceives while it collects them. The degradation changes the operator's commands; nothing is added
