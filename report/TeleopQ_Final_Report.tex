@@ -19,7 +19,8 @@
 
 % ---------- Links (edit here) ----------
 \newcommand{\repourl}{https://github.com/nick55808/cmpe249}
-\newcommand{\videourl}{https://REPLACE-WITH-VIDEO-LINK}
+% To show the video link in the title block, put the URL inside the braces below (leave empty to hide it).
+\def\videourl{}
 
 \definecolor{ours}{RGB}{42,94,160}
 \definecolor{base}{RGB}{160,160,160}
@@ -31,9 +32,10 @@
 
 \author{\IEEEauthorblockN{Sai Teja Nomula, Nicholas Bao, Baron Cai}
 \IEEEauthorblockA{CMPE 249 Research Track, Fall 2026, San Jos\'e State University, San Jos\'e, CA, USA\\[3pt]
-\textbf{Code:} \href{\repourl}{\texttt{github.com/nick55808/cmpe249}}
+\textbf{Code:} \href{\repourl}{\texttt{github.com/nick55808/cmpe249}}%
+\ifx\videourl\empty\else
 \quad\textbar\quad
-\textbf{Video demo:} \href{\videourl}{\texttt{\videourl}}}}
+\textbf{Video demo:} \href{\videourl}{\texttt{\videourl}}\fi}}
 
 \maketitle
 
