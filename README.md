@@ -36,7 +36,7 @@ selection scripts are committed; their raw unedited run logs and checksum manife
 AWS/S3 results (see `COMMAND_LOG.md`) and will be added in a follow-up commit once that archive is pulled. Compute: NVIDIA
 Brev L40S (v1–v3) and AWS g6e.2xlarge L40S (v4–v8); Isaac Sim 6.0.1, Isaac Lab 3.0.0-beta2-post1, robomimic 0.4.0. Large
 files (datasets, checkpoints) are archived outside git and identified by hash. Architecture and workflow:
-[`docs/TeleopQ_Architecture_Workflow.pdf`](docs/TeleopQ_Architecture_Workflow.pdf). Final report: `report/TeleopQ_Final_Report.docx`.
+[`docs/TeleopQ_Architecture_Workflow.pdf`](docs/TeleopQ_Architecture_Workflow.pdf). Final report: [`report/TeleopQ_Final_Report.pdf`](report/TeleopQ_Final_Report.pdf).
 
 **Limitations:** one task, simulation only, a scripted operator, one 56-seed pool, final checkpoints only. In v6, each
 condition uses its own recorded seed demos, so only large effects (250 ms latency) can be attributed to the factor itself.
@@ -80,7 +80,7 @@ Does a perception-based score predict seed demonstration value (H1), does curati
 - [Implementation plan (v1–v4)](https://claude.ai/artifact/CGKuoXy8frw7Qiwa7Z2hvd)
 - [Architecture & workflow](https://claude.ai/artifact/QuGkCLZ68P8zGYH4cqcPq4) (also exported as `docs/TeleopQ_Architecture_Workflow.pdf`)
 - [Project outline (course alignment)](https://claude.ai/artifact/Uhmo5U9TWVTZzvX6GT8JAo)
-- Final report: `report/TeleopQ_Final_Report.docx`
+- Final report: [`report/TeleopQ_Final_Report.pdf`](report/TeleopQ_Final_Report.pdf) (LaTeX source: `report/TeleopQ_Final_Report.tex`)
 
 ## Reproduction
 
