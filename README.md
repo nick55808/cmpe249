@@ -34,7 +34,7 @@ here; the kNN scorer does better (63.5%) but is still resolved worse than z(V) �
 Every number in v1–v8 links to unedited logs and SHA-256 checksums in each folder's `PROOF.md` (for v7/v8 the
 checkpoints were not part of the archived results, so those folders have log and archive hashes but no checkpoint manifest). Compute: NVIDIA
 Brev L40S (v1–v3) and AWS g6e.2xlarge L40S (v4–v8); Isaac Sim 6.0.1, Isaac Lab 3.0.0-beta2-post1, robomimic 0.4.0. Large
-files (datasets, checkpoints) are archived outside git and identified by hash. Architecture and workflow:
+files (datasets, checkpoints) are archived outside git and identified by hash; see [Datasets and checkpoints](#datasets-and-checkpoints). Architecture and workflow:
 [`docs/TeleopQ_Architecture_Workflow.pdf`](docs/TeleopQ_Architecture_Workflow.pdf). Final report: [`report/TeleopQ_Final_Report.pdf`](report/TeleopQ_Final_Report.pdf).
 
 **Limitations:** one task, simulation only, a scripted operator, one 56-seed pool, final checkpoints only. In v6, each
@@ -78,6 +78,21 @@ Does a perception-based score predict seed demonstration value (H1), does curati
 
 - Architecture & workflow: [`docs/TeleopQ_Architecture_Workflow.pdf`](docs/TeleopQ_Architecture_Workflow.pdf)
 - Final report: [`report/TeleopQ_Final_Report.pdf`](report/TeleopQ_Final_Report.pdf) (LaTeX source: `report/TeleopQ_Final_Report.tex`)
+
+## Datasets and checkpoints
+
+All generated datasets, run archives and model checkpoints (about 22 GB) are in the team's Google shared drive:
+[CMPE 249 Project / Datasets](https://drive.google.com/drive/folders/1ucy_uGty56GHwQ8u_r0XXhxl5-Y6ZhW2)
+(SJSU accounts with access; ask a team member if you cannot open it).
+
+| Drive folder | Contents |
+|---|---|
+| `v1-v3` | Brev-era archives: v1 baseline, v2 operator tests, v3 seed pool and per-seed yields (`brev_all.tgz`, `brev_datasets.tgz`, `brev_extras.tgz`) |
+| `v4`, `v5`, `v6` | `*_datasets.tgz` (Isaac Lab Mimic HDF5), `*_results.tgz` (logs, eval), `*_ckpt*.tar` (all BC-RNN checkpoints) |
+| `v7`, `v8` | `*_datasets.tgz`, `*_results.tgz` (checkpoints were not archived for these two runs) |
+
+`README.txt` in that folder describes each file, and `MD5SUMS.txt` lets you verify a download (`md5sum -c MD5SUMS.txt`).
+Each version's `PROOF.md` in this repository lists the SHA-256 of its archives.
 
 ## Reproduction
 
