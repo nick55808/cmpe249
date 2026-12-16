@@ -1,0 +1,389 @@
+\documentclass[conference]{IEEEtran}
+% IEEEtran.cls v1.8b (IEEE conference template) is included next to this file.
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,urlcolor=blue!70!black,linkcolor=black,citecolor=black]{hyperref}
+
+% ---------- Links (edit here) ----------
+\newcommand{\repourl}{https://github.com/nick55808/cmpe249}
+% To show the video link in the title block, put the URL inside the braces below (leave empty to hide it).
+\def\videourl{https://tinyurl.com/teleopqdemo}
+
+\definecolor{ours}{RGB}{42,94,160}
+\definecolor{base}{RGB}{160,160,160}
+\newcommand{\zvl}{$z(V){-}z(L)$}
+
+\begin{document}
+
+\title{TeleopQ: Perception-Aware Seed Curation\\for Humanoid Imitation Learning}
+
+\author{\IEEEauthorblockN{Sai Teja Nomula, Nicholas Bao, Baron Cai}
+\IEEEauthorblockA{CMPE 249 Research Track, Fall 2026, San Jos\'e State University, San Jos\'e, CA, USA\\[3pt]
+\textbf{Code:} \href{\repourl}{\texttt{github.com/nick55808/cmpe249}}%
+\textbf{Video demo:} \href{\videourl}{\texttt{https://tinyurl.com/teleopqdemo}}}}
+
+\maketitle
+
+% ====================== ABSTRACT (about 230 words) ======================
+\begin{abstract}
+Demonstration-generation systems such as MimicGen turn a handful of teleoperated seed demonstrations into hundreds of training trajectories, but they amplify every seed equally. We ask whether a cheap score of what the teleoperator could perceive while recording, namely object visibility around contact ($V$) and the delay of the operator's video feed ($L$), identifies the seeds worth amplifying. On the GR-1 humanoid pick-and-place task in Isaac Lab~3.0, we inject latency, jitter, and occlusion into a scripted teleoperator's perception (not into the recorded data), build a 56-seed pool over 27 conditions, amplify curated subsets with Isaac Lab Mimic, and train BC-RNN policies evaluated over 200 rollouts per arm. Our pre-registered score $q=z(V)-z(L)+z(S)$, which adds SPARC smoothness, predicts per-seed generation yield better than smoothness alone ($\Delta\rho=0.54$, 95\% CI [0.24, 0.83]) but fails as a curation rule (44\% policy success), because smoothness ranks seeds backwards through survivor bias. With the smoothness term removed, the score \zvl{} selects 20 seeds whose policy succeeds in 96\% [92, 98] of rollouts, against 52\% for a matched random draw (+44 points, bootstrap CI [+29, +62]), 63.5\% for a $k$-nearest-neighbor typicality scorer and 37\% for a power-spectral-density smoothness metric. Latency alone reaches 83.5\%, so the independent value of visibility remains unresolved ($-13$ [$-34$, $+3$]). Scoring needs no policy training or simulation; one curated arm costs about 2.3 L40S GPU-hours end to end. Code, logs and per-seed results are in the project repository.
+\end{abstract}
+
+\begin{IEEEkeywords}
+imitation learning, data curation, teleoperation, demonstration generation, humanoid manipulation
+\end{IEEEkeywords}
+
+% ====================== 1. INTRODUCTION ======================
+\section{Introduction}
+Imitation learning for manipulation increasingly relies on automated demonstration generation: MimicGen~\cite{mimicgen} and its Isaac Lab Mimic implementation~\cite{isaaclab} adapt the object-centric segments of a few human seed demonstrations to new scene configurations and synthesize hundreds of new demonstrations. Every seed is amplified equally, so a poor seed becomes many poor training trajectories. Which seeds should be amplified is therefore a data-quality question that is decided \emph{before} any policy exists.
+
+Existing curation signals do not fit this point in the pipeline well. Smoothness metrics~\cite{sparc,rinse,psdmetric} are cheap but describe only the geometry of the recorded motion. Influence-based methods~\cite{cupid,deminf} estimate each demonstration's effect on policy performance, but need trained policies or evaluation rollouts. Defect detectors~\cite{audit} target corrupted actions. None of them looks at the most direct cause of a bad human demonstration: the operator could not see the task well when it mattered.
+
+\textbf{Claim.} A score of operator-side perception quality, computed from the seed and its teleoperation log alone, ranks seeds by downstream training value better than smoothness, and curating by it yields a better policy than random selection or published curation signals at the same number of seeds. We test three pre-declared hypotheses:
+\begin{itemize}
+\item[\textbf{H1}] The composite perception score predicts per-seed Mimic generation yield better than smoothness alone.
+\item[\textbf{H2}] Curating seeds by the score improves closed-loop policy success over random selection at a matched seed count.
+\item[\textbf{H3}] Visibility adds value beyond latency alone.
+\end{itemize}
+
+\textbf{Contributions.} (1) An operator-side perception-injection method for latency, jitter and occlusion that degrades only what the operator perceives, leaving the recorded robot state exact. (2) A training-free seed score from visibility at contact and feed latency, and an analysis of why adding smoothness makes it worse. (3) A controlled comparison against random, all-seed, smoothness (SPARC), PSD~\cite{psdmetric}, $k$NN typicality~\cite{audit} and oracle baselines with 4 training seeds $\times$ 50 rollouts per arm and bootstrap confidence intervals. (4) A failure analysis covering the rejected pre-registered score, the variance of random baselines, and per-factor ablations with their generation-compute cost.
+
+% ====================== 2. RELATED WORK ======================
+\section{Related Work}
+\textbf{Demonstration generation.} MimicGen~\cite{mimicgen} (CoRL 2023) generates large datasets from a small set of human demonstrations by transforming object-centric subtask segments; Isaac Lab~\cite{isaaclab} ships it as Isaac Lab Mimic, which we use. MoMaGen~\cite{momagen} (ICLR 2026) extends generation to multi-step bimanual mobile manipulation as constrained optimization, with visibility as a soft constraint on the \emph{generated} trajectories. TeleopQ instead measures visibility in the \emph{human seed} that generation starts from.
+
+\textbf{Smoothness-based curation.} SPARC~\cite{sparc} is a standard spectral arc-length smoothness measure from motor control. RINSE~\cite{rinse} ranks demonstrations by spectral arc length and a contact-aware trajectory-envelope distance and reports gains on RoboMimic and real-robot tasks. Sojib and Begum~\cite{psdmetric} score demonstrations by the total spectral power of the end-effector trajectory (lower is smoother) and compare against DemInf and CUPID. We use SPARC and a PSD-style signal as baselines and show that in our setting smoothness is anti-correlated with seed value.
+
+\textbf{Defect auditing.} Bedi~\cite{audit} audits seven curation metrics on a testbed with injected defects and finds that only metrics that look at the state trajectory, with a $k$NN scorer the strongest, detect structural errors; even the best recovers about a third of the downstream gap. We use a state-trajectory $k$NN typicality scorer as a baseline.
+
+\textbf{Influence and feedback.} CUPID~\cite{cupid} (CoRL 2025) estimates each demonstration's influence on expected return from evaluation rollouts; DemInf~\cite{deminf} (RSS 2025) scores demonstrations by their contribution to state--action mutual information using $k$NN estimators on VAE embeddings. Both need trained models in the loop, which our score avoids; we did not run them (Sec.~\ref{sec:limits}). DQAF~\cite{dqaf} scores finished teleoperation episodes with a vision-language model plus telemetry (action saturation, LDLJ smoothness, gripper chatter, stalling) to give operators feedback; its evaluation is an exploratory pilot with three novice operators and does not measure downstream policy success.
+
+\textbf{Positioning.} TeleopQ scores what the operator perceived rather than only the resulting motion, needs no policy, and is validated by closed-loop policy success at matched seed counts.
+
+% ====================== 3. METHOD ======================
+\section{Methodology and System Architecture}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=7mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=10mm, text width=34mm, font=\footnotesize, fill=gray!7},
+  ours/.style={box, fill=ours!12, draw=ours},
+  arr/.style={-{Stealth[length=2mm]}, thick}
+]
+\node[box] (op) {\textbf{Scripted teleoperator}\\follows Mimic target $T_t$,\\corrects from what it sees};
+\node[ours, right=of op] (inj) {\textbf{Perception injection}\\latency $k\in\{0,2,5\}$ steps\\jitter $\{0,5,15\}$\,mm, occlusion};
+\node[box, right=of inj] (pool) {\textbf{Seed pool}\\56 seeds, 27 conditions\\recorded state stays exact};
+\node[ours, right=of pool] (score) {\textbf{Seed scoring} (no policy)\\$V$, $L$, $S$; baselines\\PSD, $k$NN, oracle};
+\node[box, below=9mm of score] (cur) {\textbf{Curation}\\top-$N$ seeds by score\\($N=10$ or $20$)};
+\node[box, left=of cur] (mimic) {\textbf{Isaac Lab Mimic}\\300 demos per arm\\(20 parallel envs)};
+\node[box, left=of mimic] (train) {\textbf{BC-RNN training}\\robomimic, 2000 epochs\\4 training seeds};
+\node[box, left=of train] (eval) {\textbf{Closed-loop eval}\\$4\times50$ rollouts\\Wilson CI, bootstrap};
+\draw[arr] (op) -- (inj); \draw[arr] (inj) -- (pool); \draw[arr] (pool) -- (score);
+\draw[arr] (score) -- (cur); \draw[arr] (cur) -- (mimic); \draw[arr] (mimic) -- (train); \draw[arr] (train) -- (eval);
+\end{tikzpicture}
+\caption{TeleopQ pipeline. Degradation enters only the scripted operator's perception during seed collection (blue); seeds are scored from the recorded HDF5 and the operator log without training any model (blue), a top-$N$ subset is amplified with Isaac Lab Mimic, and each curation arm is judged by the closed-loop success of BC-RNN policies trained on its amplified data.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Simulation stack and pipeline check}
+We use Isaac Sim 6.0.1 and Isaac Lab 3.0.0-beta2~\cite{isaaclab} (NVIDIA container \nolinkurl{isaac-lab:3.0.0-beta2-post1}) with the GR-1 humanoid pick-and-place task (\nolinkurl{Isaac-PickPlace-GR1T2-Abs-v0} and its Mimic variant) at 20\,Hz (0.05\,s per step). Policies are BC-RNN from robomimic~0.4.0~\cite{robomimic}, trained for 2000 epochs and evaluated for 50 rollouts (horizon 400, fixed evaluation seed) per training seed. As a pipeline check, amplifying NVIDIA's five annotated GR-1 seeds to 300 demonstrations and training one policy gave 48/50 successful rollouts (96\%, Wilson CI [86.5, 98.9]).
+
+\subsection{Operator-side perception injection}
+Isaac Lab Mimic reads the object pose once at the start of each subtask and the object is static then, so corrupting the recorded data would change nothing about generation. We therefore degrade the operator. A scripted operator follows Mimic's intended right- and left-hand targets $T_t$ and corrects tracking errors it perceives on a degraded feed:
+\begin{equation}
+c_t = T_t + e_t,\qquad e_t=\mathrm{clip}\big(e_{t-1}+K\,(T_{t-k}-\tilde P_{t-k}),\ \pm 3\,\mathrm{cm}\big),
+\end{equation}
+where $\tilde P$ is the hand position in the frame shown to the operator and $K=0.2$ is the correction gain used for the whole seed pool. \emph{Latency} makes that frame $k\in\{0,2,5\}$ steps old (0, 100, 250\,ms). \emph{Jitter} adds Gaussian noise (5 or 15\,mm) to the perceived hand position. \emph{Occlusion} places a virtual plate between the operator's head and the object (perception only, no physics); at each step the operator gets a fresh frame with probability $v_t$, the fraction of the object's eight bounding-box corners visible from the head, otherwise the hand view stays frozen. Only the commands are degraded; the recorded observations are the true simulator state. With no degradation and $K=0.3$ the operator matched the yield of unmodified Mimic generation (76.9\% vs.\ 77.3\%); we lowered the gain to $K=0.2$ because at $K=0.3$ the 250\,ms condition was nearly unusable (12\% collection yield).
+
+\subsection{Seed scores}
+For each seed we compute, from the recorded HDF5 and the operator log:
+\begin{itemize}
+\item $V$: mean visible fraction $v_t$ within $\pm0.5$\,s (10 steps) of the right hand's grasp and release;
+\item $L$: mean age in steps of the frames the operator acted on (feed delay), read from the log;
+\item $S$: SPARC~\cite{sparc} of the right-hand speed profile (closer to 0 is smoother, so higher is better).
+\end{itemize}
+Scores are $z$-normalized over the pool. The pre-registered composite is $q=z(V)-z(L)+z(S)$. After H1 showed that $S$ carries the wrong sign (Sec.~\ref{sec:h1}), we pre-declared the corrected score \zvl{} before running any arm that uses it; it is our method. Baselines computed from the same data are: \emph{PSD}, the negated share of right-wrist command power above 2\,Hz, a normalized variant of the total-power metric of~\cite{psdmetric} rather than an exact reimplementation; \emph{$k$NN typicality}, the negated mean Euclidean distance to the three nearest seeds' object-relative right-hand trajectories (resampled to 50 points), following the state-trajectory $k$NN scorer of~\cite{audit}; and an \emph{oracle} $-(z(\text{lat})+z(\text{occ})+z(\text{jit}))$ from the injected levels.
+
+\subsection{Curation arms and statistics}
+Each arm selects $N$ seeds (random, all 56, or top-$N$ by a score), merges them, generates 300 Mimic demonstrations, and trains four BC-RNN policies with training seeds 1--4. Success is pooled over $4\times50=200$ rollouts with a Wilson score interval~\cite{wilson}. Differences between arms use a two-stage bootstrap (resample the four training seeds, then redraw each seed's 50 rollouts as Binomial$(50,\hat p)$; 20{,}000 replicates; 2.5/97.5 percentiles); a difference is \emph{resolved} when its interval excludes zero. Arms are compared only at equal $N$ to avoid confounding curation with data quantity. Random draws use fixed, logged NumPy seeds, and every arm list was written by a selection script before the arm was run.
+
+% ====================== 4. EXPERIMENTS ======================
+\section{Experiments, Baselines and Ablations}
+
+\subsection{H1: does the score predict per-seed generation yield?}
+\label{sec:h1}
+We collected 56 successful seeds over the $3\times3\times3$ grid of latency, occlusion and jitter ($\ge 2$ per condition) and measured each seed's Mimic yield from about 20 generation attempts. Mean yield was 49.9\%; it fell with latency (62/50/37\% at 0/100/250\,ms) and occlusion (54/50/45\% for none/partial/heavy). Table~\ref{tab:h1} reports Spearman correlations with yield.
+
+\begin{table}[t]
+\centering\small
+\caption{H1: Spearman $\rho$ between seed score and per-seed Mimic yield (56 seeds, bootstrap 95\% CI).}
+\label{tab:h1}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+Signal & $\rho$ & 95\% CI \\
+\midrule
+Smoothness $S$ (SPARC) & $-0.29$ & [$-0.53$, $-0.04$] \\
+Visibility $V$ & 0.22 & [$-0.05$, 0.46] \\
+Pre-registered $q$ & 0.25 & [0.00, 0.48] \\
+Oracle (injected severity) & 0.44 & --- \\
+Latency $-L$ & 0.45 & [0.20, 0.65] \\
+\zvl{} (post hoc) & 0.48 & [0.23, 0.67] \\
+Learned (grad.\ boosting, out-of-fold) & 0.49 & [0.25, 0.67] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The pre-registered test $\rho(q)-\rho(S)=0.54$ [0.24, 0.83] excludes zero, so H1 is supported. The table also shows the problem with $q$: smoothness alone is \emph{negatively} correlated with yield. Under degraded perception only calm attempts succeed and get recorded, so the surviving seeds from bad conditions look smooth. In a 20-demo latency test ($K=0.3$), SPARC improved from $-6.32$ to $-4.35$ as latency rose from 0 to 250\,ms while collection yield fell from 76.9\% to 12.0\%. A learned scorer (gradient boosting on $V$, $L$, $S$, PSD, $k$NN and episode statistics, out-of-fold) does not beat the two-term rule: $\rho$ difference $+0.01$ [$-0.20$, $+0.21$].
+
+\subsection{H2: does curation improve the policy at a fixed seed count?}
+\label{sec:h2}
+Table~\ref{tab:h2} lists every curation arm. We ran the arms in two rounds: $N=10$ first, then a matched $N=20$ round designed after the $N=10$ round exposed a seed-count confound.
+
+\begin{table}[t]
+\centering\small
+\caption{Policy success by curation arm (pooled over 4 training seeds $\times$ 50 rollouts; Wilson 95\% CI).}
+\label{tab:h2}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcc}
+\toprule
+$N$ & Arm & Success & 95\% CI \\
+\midrule
+\multirow{11}{*}{10}
+ & Random, draw 1 & 93\% & [89, 96] \\
+ & Random, draw 2 & 71\% & [64, 77] \\
+ & Random, draw 3 & 76\% & [69, 81] \\
+ & Random, draws 1--3 pooled (600 rollouts) & 80\% & [76, 83] \\
+ & $z(V){-}z(L){-}z(S)$ (penalize $S$) & 85\% & [79, 89] \\
+ & \zvl{} (ours) & 84\% & [79, 89] \\
+ & Filter worst 30\%, then random & 73\% & [66, 79] \\
+ & $q$ without $V$: $z(S){-}z(L)$ & 72\% & [66, 78] \\
+ & Oracle (injected severity) & 72\% & [65, 78] \\
+ & Smoothness $S$ & 59\% & [52, 66] \\
+ & Pre-registered $q$ & 44\% & [37, 51] \\
+\midrule
+56 & All seeds & 52\% & [45, 59] \\
+\midrule
+\multirow{5}{*}{20}
+ & \textbf{\zvl{} (ours, \texttt{vl20})} & \textbf{96\%} & [92, 98] \\
+ & Latency only (\texttt{lat20}) & 83.5\% & [77.7, 88.0] \\
+ & $k$NN typicality~\cite{audit} (\texttt{knn20}) & 63.5\% & [56.6, 69.9] \\
+ & Random (\texttt{random20}) & 52.0\% & [45.1, 58.8] \\
+ & PSD smoothness~\cite{psdmetric} (\texttt{psd20}) & 37.0\% & [30.6, 43.9] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Round 1 ($N=10$).} The pre-registered $q$ was worse than the first random draw ($-49$ points [$-77$, $-15$]), so H2 is \emph{not} supported for $q$. Removing the smoothness term (\zvl{}: $+40$ [$+3$, $+73$] over $q$) or flipping its sign ($+41$ [$+4$, $+73$]) recovered the loss, confirming that $S$ was the cause. The first random draw (93\%) was the best $N=10$ arm, but two further random draws scored 71\% and 76\%, so it was a lucky draw. Meanwhile, training on all 56 seeds gave only 52\%: more seeds, including badly degraded ones, did not help.
+
+\textbf{Round 2 ($N=20$).} To separate better selection from more or luckier data, we pre-declared a matched random arm and a latency-only arm, then added the two literature baselines. Fig.~\ref{fig:n20} and Table~\ref{tab:boot} summarize the result. \zvl{} beats a matched random draw by $+44$ points [$+29$, $+62$], the PSD baseline by $+59$ [$+34$, $+81$] and the $k$NN baseline by $+33$ [$+6$, $+72$]. Neither literature baseline is resolved better than random. H2 is therefore supported for the corrected score, though not for the pre-registered one. The seed count alone does not explain the gain: \texttt{vl20} vs.\ \zvl{} at $N=10$ is $+12$ [$-4$, $+31$], not resolved, while \texttt{random20} is resolved \emph{worse} than the pooled $N=10$ random draws ($-28$ [$-47$, $-10$]).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=4.6cm,
+  ybar, bar width=14pt,
+  symbolic x coords={vl20,lat20,knn20,random20,psd20},
+  xtick={vl20,lat20,knn20,random20,psd20}, bar shift=0pt,
+  xticklabels={\zvl{}\\(ours),latency\\only,$k$NN\\\cite{audit},random,PSD\\\cite{psdmetric}},
+  x tick label style={font=\scriptsize,align=center},
+  ylabel={Policy success (\%)}, ylabel style={font=\scriptsize},
+  ymin=0, ymax=124, ytick={0,25,50,75,100},
+  ymajorgrids, grid style={gray!20},
+  tick label style={font=\scriptsize},
+  axis line style={gray!60},
+  nodes near coords, every node near coord/.append style={font=\scriptsize,yshift=8pt},
+  enlarge x limits=0.14,
+]
+\addplot[fill=base, draw=black!60, error bars/.cd, y dir=both, y explicit, error bar style={black}]
+  table[x=arm,y=succ,y error plus=ep,y error minus=em] {
+arm succ ep em
+lat20 83.5 4.5 5.8
+knn20 63.5 6.4 6.9
+random20 52.0 6.8 6.9
+psd20 37.0 6.9 6.4
+};
+\addplot[fill=ours, draw=black!60, error bars/.cd, y dir=both, y explicit, error bar style={black}]
+  table[x=arm,y=succ,y error plus=ep,y error minus=em] {
+arm succ ep em
+vl20 96 2 4
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Matched $N{=}20$ curation arms: pooled policy success over 200 rollouts with Wilson 95\% CIs. Our score (blue) beats every baseline at the same seed count.}
+\label{fig:n20}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Bootstrap differences in policy success (points; two-stage bootstrap, 20{,}000 replicates).}
+\label{tab:boot}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcl}
+\toprule
+Comparison & Diff.\ [95\% CI] & Verdict \\
+\midrule
+\texttt{vl20} vs.\ \texttt{random20} & $+44$ [$+29$, $+62$] & ours better \\
+\texttt{vl20} vs.\ \texttt{psd20} & $+59$ [$+34$, $+81$] & ours better \\
+\texttt{vl20} vs.\ \texttt{knn20} & $+33$ [$+6$, $+72$] & ours better \\
+\texttt{lat20} vs.\ \texttt{random20} & $+32$ [$+7$, $+55$] & latency better \\
+\texttt{psd20} vs.\ \texttt{lat20} & $-47$ [$-74$, $-16$] & latency better \\
+\texttt{knn20} vs.\ \texttt{random20} & $+11$ [$-28$, $+44$] & not resolved \\
+\texttt{psd20} vs.\ \texttt{random20} & $-15$ [$-42$, $+14$] & not resolved \\
+\texttt{knn20} vs.\ \texttt{lat20} & $-20$ [$-60$, $+15$] & not resolved \\
+\texttt{lat20} vs.\ \texttt{vl20} (H3) & $-13$ [$-34$, $+3$] & not resolved \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{H3: does visibility add value beyond latency?}
+The most direct test is \texttt{lat20} (latency only) vs.\ \texttt{vl20} (visibility and latency): $-13$ points [$-34$, $+3$]. The point estimate favors adding $V$ but the interval includes zero. The $N=10$ test ($q$ vs.\ $q$ without $V$: $-28$ [$-63$, $+10$]) is also unresolved and is confounded by the wrong-signed $S$ term in both arms. At the seed level $V$ alone correlates only weakly with yield (Table~\ref{tab:h1}). H3 remains open.
+
+\subsection{Per-factor ablation}
+To isolate each degradation, seven arms were built from the seeds of a single condition each (2--3 seeds per arm; clean uses 2), amplified to about 300 demonstrations and evaluated with the same protocol (Table~\ref{tab:ablation}, Fig.~\ref{fig:ablation}). These arms are compared only with each other: their small seed sets make absolute success lower than in Table~\ref{tab:h2}.
+
+\begin{table}[t]
+\centering\small
+\caption{Per-factor ablation: Mimic generation yield (kept/attempted) and policy success; $\Delta$ vs.\ clean with bootstrap 95\% CI.}
+\label{tab:ablation}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+Condition & Gen.\ yield & Success [CI] & $\Delta$ vs.\ clean \\
+\midrule
+Clean & 305/420 & 53.5 [46.6, 60.3] & --- \\
+Latency 100\,ms & 301/460 & 75.5 [69.1, 80.9] & $+22$ [$-3$, $+44$] \\
+Latency 250\,ms & 301/1124 & 24.5 [19.1, 30.9] & $\mathbf{-29}$ [$-45$, $-14$] \\
+Occlusion partial & 302/478 & 73.5 [67.0, 79.1] & $+20$ [$-9$, $+48$] \\
+Occlusion heavy & 301/748 & 71.5 [64.9, 77.3] & $+18$ [$+5$, $+31$] \\
+Jitter 5\,mm & 301/480 & 96.5 [93.0, 98.3] & $+43$ [$+34$, $+52$] \\
+Jitter 15\,mm & 300/485 & 97.0 [93.6, 98.6] & $+43.5$ [$+35$, $+52$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=4.4cm,
+  ybar, bar width=6pt,
+  symbolic x coords={clean,lat100,lat250,occP,occH,jit5,jit15},
+  xtick=data,
+  xticklabels={clean,lat\\100\,ms,lat\\250\,ms,occ.\\partial,occ.\\heavy,jitter\\5\,mm,jitter\\15\,mm},
+  x tick label style={font=\scriptsize,align=center},
+  ylabel={\%}, ylabel style={font=\scriptsize},
+  ymin=0, ymax=105, ytick={0,25,50,75,100},
+  ymajorgrids, grid style={gray!20},
+  tick label style={font=\scriptsize},
+  axis line style={gray!60},
+  legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, draw=none, legend columns=2},
+  enlarge x limits=0.08,
+]
+\addplot[fill=base, draw=black!60] coordinates {(clean,72.6) (lat100,65.4) (lat250,26.8) (occP,63.2) (occH,40.2) (jit5,62.7) (jit15,61.9)};
+\addplot[fill=ours, draw=black!60] coordinates {(clean,53.5) (lat100,75.5) (lat250,24.5) (occP,73.5) (occH,71.5) (jit5,96.5) (jit15,97.0)};
+\legend{Mimic generation yield, Policy success}
+\end{axis}
+\end{tikzpicture}
+\caption{Per-factor ablation. Heavy occlusion and 250\,ms latency both cut generation yield, but only latency also cuts policy success; across the seven conditions yield and success are weakly rank-correlated (Spearman 0.14).}
+\label{fig:ablation}
+\end{figure}
+
+The one effect that is both large and attributable is the drop under 250\,ms latency: policy success falls to 24.5\%, resolved worse than clean and than 100\,ms latency ($-51$ [$-76$, $-24$]). At a five-step delay the operator's correction loop oscillates, and generation needed 1124 attempts for 301 demonstrations (2.7$\times$ the attempts per kept demonstration of the clean arm). Heavy occlusion also cuts yield (40.2\%), but Mimic keeps only successful demonstrations, so it costs generation compute rather than policy quality. The jitter arms score highest; because each arm uses one fixed draw of 2--3 seeds, this ranking may reflect which seeds were drawn rather than a benefit of jitter (Sec.~\ref{sec:failures}).
+
+\subsection{System cost}
+Table~\ref{tab:cost} gives the measured cost of the two $N=20$ runs (\texttt{random20}/\texttt{lat20} and \texttt{psd20}/\texttt{knn20}), taken from their logged stage timestamps on one AWS g6e.2xlarge instance (NVIDIA L40S 46\,GB, 8 vCPU, 64\,GB RAM, \$2.24/h on demand). Seed scoring reads only the recorded HDF5 files and operator logs: it needs no simulation, rendering or policy, whereas CUPID and DemInf need trained models and, for CUPID, evaluation rollouts. Seed quality also changes generation cost: 250\,ms-latency seeds needed 2.7$\times$ as many Mimic attempts per kept demonstration as clean seeds.
+
+\begin{table}[t]
+\centering\small
+\caption{Measured cost of curated $N{=}20$ arms on one L40S (300 demos, 4 policies, 200 rollouts per arm).}
+\label{tab:cost}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lr}
+\toprule
+Stage & Measured \\
+\midrule
+Seed scoring ($V$, $L$, $S$, PSD, $k$NN) & offline, no simulation \\
+Mimic generation, 300 demos & 18--45 min per arm \\
+\quad attempts needed & 505--733 \\
+Training + evaluation & pipelined across arms \\
+\midrule
+Two-arm run, end to end & 4\,h\,37\,min / 4\,h\,44\,min \\
+Per arm & $\approx$2.3--2.4 h ($\approx$\$5.2--5.3) \\
+\midrule
+GPU memory per BC-RNN training run & 3.2 GB \\
+Storage per demonstration & $\approx$0.5 MB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ====================== 5. FAILURES / LIMITATIONS ======================
+\section{Failure Analysis, Negative Results and Limitations}
+\label{sec:failures}
+\textbf{Negative result: the pre-registered score.} $q$ passed its pre-registered H1 test yet produced the worst $N=10$ policy (44\%). Under poor perception, only cautious and therefore smooth attempts succeed, so smoothness ends up favoring seeds from the worst conditions. The same mechanism explains why the PSD baseline is the weakest $N=20$ arm (37\%). Smoothness-based curation~\cite{rinse,psdmetric} should therefore be checked for survivor bias whenever demonstrations are filtered by success before scoring.
+
+\textbf{Random baselines are high-variance.} Four random draws ranged from 52\% to 93\%. A single random draw is not a reliable baseline; we report every draw and use matched-$N$ comparisons.
+
+\textbf{Training-seed variance.} Within one arm, success across the four BC-RNN training seeds ranged from 8\% to 94\% (pre-registered $q$) and from 6\% to 92\% ($k$NN arm). With one training seed per arm, several comparisons could have reversed; our bootstrap intervals include this variance.
+
+\textbf{Yield is an imperfect proxy.} H1 uses Mimic yield because it is cheap, but across the seven ablation conditions yield and policy success are only weakly rank-correlated (Spearman 0.14). Policy success, not yield, is the claim we rely on for H2.
+
+\textbf{Jitter is invisible to the scores.} From the seed features, latency and occlusion levels can be recovered with 95--98\% balanced accuracy, but jitter only at chance (18--32\% vs.\ 33\%). With $K=0.2$ the operator's slow correction filters perception noise. The high success of the jitter arms is consistent with noise-injection robustness as in DART~\cite{dart}, but we did not test this.
+
+\textbf{Limitations.} \label{sec:limits}
+(i) The operator is scripted; human operators may react to latency and occlusion differently. (ii) One task, one robot and one simulator. (iii) H3 is unresolved at 200 rollouts per arm; differences under about 15 points are not reliably resolved at this scale. (iv) Our PSD baseline is a normalized variant of~\cite{psdmetric} and our $k$NN baseline follows~\cite{audit} in spirit only; neither is the authors' code. (v) CUPID and DemInf were not run because they require trained policies or rollouts per candidate set beyond our compute budget. (vi) The ablation arms use one fixed draw of 2--3 seeds each. (vii) We measured task success only; we did not categorize failure modes of failed rollouts or measure policy inference latency on hardware.
+
+% ====================== 6. CONCLUSION ======================
+\section{Conclusion and Future Work}
+Scoring teleoperation seeds by what the operator could perceive, before any amplification or training, is a cheap and effective curation rule in our setting. Visibility and feed latency predict per-seed Mimic yield (H1), and curating 20 seeds by \zvl{} gives a 96\% policy against 52\% for matched random selection and 37--63.5\% for published smoothness and typicality signals (H2). Adding trajectory smoothness, the most common cheap signal, made the score worse because of survivor bias. Whether visibility adds value beyond latency (H3) is still open. Future work: validate with human operators and real latency measured from timestamps, extend to more tasks and robots, run influence-based baselines, and resolve H3 with replicated seed draws.
+
+\textbf{Reproducibility.} Every number in this report is generated by scripts in the repository: Table~\ref{tab:h1} from \texttt{v3/} and \texttt{v6/results/learned\_scorer\_*}; Table~\ref{tab:h2} from \texttt{v4/}, \texttt{v5/}, \texttt{v7/} and \texttt{v8/results/}; Table~\ref{tab:ablation} from \texttt{v6/results/}; Table~\ref{tab:cost} from \texttt{v7/logs/}, \texttt{v8/logs/} and \texttt{v1/}; the operator and SPARC checks from \texttt{v2/README.md}. Each experiment folder (\texttt{v4}--\texttt{v8}) contains the selection script that fixed its arms before the run, the per-seed \texttt{eval.csv}, the unedited run logs with a SHA-256 manifest, and a \texttt{PROOF.md} that maps each claim to a log line. Folders \texttt{v4}--\texttt{v6} also list dataset and checkpoint hashes; for \texttt{v7}--\texttt{v8} the dataset archives are identified by hash and model checkpoints were not archived.
+
+% ====================== REFERENCES ======================
+\begin{thebibliography}{99}
+\small
+
+\bibitem{mimicgen} A.~Mandlekar, S.~Nasiriany, B.~Wen, I.~Akinola, Y.~Narang, L.~Fan, Y.~Zhu, and D.~Fox, ``MimicGen: A data generation system for scalable robot learning using human demonstrations,'' in \emph{Proc. Conf. Robot Learning (CoRL)}, 2023. [Online]. Available: \url{https://arxiv.org/abs/2310.17596}
+
+\bibitem{isaaclab} NVIDIA, M.~Mittal, P.~Roth, J.~Tigue, A.~Richard, O.~Zhang, P.~Du, \emph{et al.}, ``Isaac Lab: A GPU-accelerated simulation framework for multi-modal robot learning,'' arXiv:2511.04831, 2025. [Online]. Available: \url{https://arxiv.org/abs/2511.04831}
+
+\bibitem{robomimic} A.~Mandlekar, D.~Xu, J.~Wong, S.~Nasiriany, C.~Wang, R.~Kulkarni, L.~Fei-Fei, S.~Savarese, Y.~Zhu, and R.~Mart\'in-Mart\'in, ``What matters in learning from offline human demonstrations for robot manipulation,'' in \emph{Proc. 5th Conf. Robot Learning (CoRL)}, PMLR vol.~164, pp.~1678--1690, 2022. [Online]. Available: \url{https://proceedings.mlr.press/v164/mandlekar22a.html}
+
+\bibitem{momagen} C.~Li, M.~Xu, A.~Bahety, H.~Yin, Y.~Jiang, H.~Huang, J.~Wong, S.~Garlanka, C.~Gokmen, R.~Zhang, W.~Liu, J.~Wu, R.~Mart\'in-Mart\'in, and L.~Fei-Fei, ``MoMaGen: Generating demonstrations under soft and hard constraints for multi-step bimanual mobile manipulation,'' in \emph{Proc. Int. Conf. Learning Representations (ICLR)}, 2026. [Online]. Available: \url{https://openreview.net/forum?id=bGPDviEtZ1}
+
+\bibitem{sparc} S.~Balasubramanian, A.~Melendez-Calderon, A.~Roby-Brami, and E.~Burdet, ``On the analysis of movement smoothness,'' \emph{J. NeuroEngineering and Rehabilitation}, vol.~12, art.~112, 2015, doi: \href{https://doi.org/10.1186/s12984-015-0090-9}{10.1186/s12984-015-0090-9}.
+
+\bibitem{rinse} S.~Kulkarni, R.~Dhar, and Y.~Cui, ``Learning from the best: Smoothness-driven metrics for data quality in imitation learning,'' arXiv:2604.23000, 2026. [Online]. Available: \url{https://arxiv.org/abs/2604.23000}
+
+\bibitem{psdmetric} N.~Sojib and M.~Begum, ``An efficient metric for data quality measurement in imitation learning,'' arXiv:2605.01544, 2026. [Online]. Available: \url{https://arxiv.org/abs/2605.01544}
+
+\bibitem{audit} A.~Bedi, ``Auditing demonstration curation metrics: Action-only scorers fail on the structural defects that degrade imitation policies,'' arXiv:2606.05588, 2026. [Online]. Available: \url{https://arxiv.org/abs/2606.05588}
+
+\bibitem{cupid} C.~Agia, R.~Sinha, J.~Yang, R.~Antonova, M.~Pavone, H.~Nishimura, M.~Itkina, and J.~Bohg, ``CUPID: Curating data your robot loves with influence functions,'' in \emph{Proc. 9th Conf. Robot Learning (CoRL)}, PMLR vol.~305, pp.~2907--2932, 2025. [Online]. Available: \url{https://proceedings.mlr.press/v305/agia25a.html}
+
+\bibitem{deminf} J.~Hejna, S.~Mirchandani, A.~Balakrishna, A.~Xie, A.~Wahid, J.~Tompson, P.~Sanketi, D.~Shah, C.~Devin, and D.~Sadigh, ``Robot data curation with mutual information estimators,'' in \emph{Proc. Robotics: Science and Systems (RSS)}, 2025, doi: \href{https://doi.org/10.15607/RSS.2025.XXI.023}{10.15607/RSS.2025.XXI.023}.
+
+\bibitem{dqaf} G.~Narayanan, Y.~Shahapurkar, M.~Erdogan, B.~Zhu, and E.~Solowjow, ``Closing the loop in teleoperation: Episode-level data quality assessment and feedback for high-quality demonstration collection,'' arXiv:2605.26349, 2026. [Online]. Available: \url{https://arxiv.org/abs/2605.26349}
+
+\bibitem{dart} M.~Laskey, J.~Lee, R.~Fox, A.~Dragan, and K.~Goldberg, ``DART: Noise injection for robust imitation learning,'' in \emph{Proc. 1st Conf. Robot Learning (CoRL)}, PMLR vol.~78, pp.~143--156, 2017. [Online]. Available: \url{https://proceedings.mlr.press/v78/laskey17a.html}
+
+\bibitem{wilson} E.~B.~Wilson, ``Probable inference, the law of succession, and statistical inference,'' \emph{J. Amer. Statistical Assoc.}, vol.~22, no.~158, pp.~209--212, 1927, doi: \href{https://doi.org/10.1080/01621459.1927.10502953}{10.1080/01621459.1927.10502953}.
+
+\end{thebibliography}
+
+\end{document}
