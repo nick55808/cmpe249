@@ -1,7 +1,13 @@
 # TeleopQ: Perception-Aware Demonstration Curation for Humanoid Imitation Learning
-Created by: Sai Teja Nomula, Nicholas Bao, Baron Cai. CMPE 249, Fall 2026, San José State University
+Sai Teja Nomula, Nicholas Bao, Baron Cai. CMPE 249 (Research Track), Fall 2026, San José State University
 
-## Current status (Dec 12, 2026): all experiments complete (v1–v8)
+| | |
+|---|---|
+| **Final report (PDF)** | [`report/TeleopQ_Final_Report.pdf`](report/TeleopQ_Final_Report.pdf) (IEEE conference format; LaTeX source in `report/`) |
+| **Video demo (2 min)** | [Google Drive](https://drive.google.com/file/d/1o8d2guTAbLzAA_y2e790sr_4eawrTR5g/view?usp=sharing) |
+| **Datasets and checkpoints** | [Shared drive, about 22 GB](https://drive.google.com/drive/folders/1ucy_uGty56GHwQ8u_r0XXhxl5-Y6ZhW2) (see [below](#datasets-and-checkpoints)) |
+
+## Summary of results (all experiments v1–v8 complete)
 
 **Result:** selecting 20 seed demonstrations by visibility and latency, z(V) − z(L), before Isaac Lab Mimic amplifies them
 gives a **96% policy success rate**. At matched sample size (20 seeds), this beats a dedicated random-selection control
@@ -11,7 +17,7 @@ ranks teleoperated demos backwards: under latency only slow, cautious attempts s
 
 The per-factor ablation (v6) shows that **high latency (250 ms) is the one teleop degradation that hurts the trained policy**
 (24.5% vs 53.5% clean, −29 points [−45, −14]). Heavy occlusion mainly wastes generation compute (Mimic yield 40% vs 73%), and
-jitter does not hurt the policy at all. A learned scorer (gradient boosting, ρ = 0.49) performs about on par with the simple
+the jitter arms did not lose policy success (each arm used one fixed draw of 2–3 seeds, so this may be a seed-draw effect). A learned scorer (gradient boosting, ρ = 0.49) performs about on par with the simple
 rule z(V) − z(L) (ρ = 0.48), both well above the original q (ρ = 0.25).
 
 v8 completes the full baseline set required by the project outline: the 2026 PSD-based smoothness metric and the audit
@@ -20,16 +26,16 @@ paper's kNN typicality scorer, both run as full matched-N=20 curation arms for t
 below random, a second confirmation (after v3's own smoothness result) that smoothness-type signals rank seeds backwards
 here; the kNN scorer does better (63.5%) but is still resolved worse than z(V) − z(L) (+33 points [+6, +72]).
 
-| Version | What it tested | Key result | Folder (branch) |
+| Version | What it tested | Key result | Folder |
 |---|---|---|---|
-| v1 | Baseline: Isaac Lab Mimic → robomimic BC-RNN on the Fourier GR-1 pick-and-place task | 300/388 demos (77.3%); policy **48/50 = 96%** | [`v1/`](v1/) (`v1`) |
-| v2 | Scripted operator with latency and jitter injectors | 250 ms latency drops demo yield to 25.6%; jitter barely matters | [`v2/`](v2/) (`v2`) |
-| v3 | Occlusion injector, 56-seed pool, TeleopQ score vs per-seed yield (H1) | **H1 supported**: ρ(q) − ρ(S) = 0.54 [0.24, 0.83]; smoothness ρ = −0.29 | [`v3/`](v3/) (`v3`) |
-| v4 | 7 seed-selection arms × 4 training seeds × 50 rollouts (H2, H3) | q = **44%**; z(V) − z(L) = 84% (+40 vs q); H3 not resolved | [`v4/`](v4/) (`v4`) |
-| v5 | 3 random draws, z(V) − z(L) − z(S), score as filter, 20-seed selection | z(V) − z(L), 20 seeds = **96%**, +16 [+5, +28] vs pooled random | [`v5/`](v5/) (`v5`) |
-| v6 | Per-factor ablation: 7 single-condition arms (clean, latency 100/250 ms, occlusion partial/heavy, jitter 5/15) × 4 seeds × 50 rollouts; learned scorer | lat250 = **24.5%** vs clean 53.5% (−29 [−45, −14]); occlusion costs yield, not policy; jitter ≈ 97%; learned ≈ rule | [`v6/`](v6/) (`v6`) |
-| v7 | Matched-N=20 confound-closing controls: `random20`, `lat20` (latency alone) | **H2 resolved at matched N**: vl20 vs random20 +44 [+29, +62]; lat20 = 83.5% (H3 test vs vl20: −13 [−34, +3], not resolved) | [`v7/`](v7/) (`v7`) |
-| v8 | Completes the required baseline set: `psd20` (2026 PSD metric), `knn20` (audit paper's kNN scorer), matched N=20 | psd20 = **37.0%** (lowest of all N=20 arms); knn20 = **63.5%**; both resolved worse than vl20 | [`v8/`](v8/) (`v8`) |
+| v1 | Baseline: Isaac Lab Mimic → robomimic BC-RNN on the Fourier GR-1 pick-and-place task | 300/388 demos (77.3%); policy **48/50 = 96%** | [`v1/`](v1/) |
+| v2 | Scripted operator with latency and jitter injectors | 250 ms latency drops demo yield to 25.6%; jitter barely matters | [`v2/`](v2/) |
+| v3 | Occlusion injector, 56-seed pool, TeleopQ score vs per-seed yield (H1) | **H1 supported**: ρ(q) − ρ(S) = 0.54 [0.24, 0.83]; smoothness ρ = −0.29 | [`v3/`](v3/) |
+| v4 | 7 seed-selection arms × 4 training seeds × 50 rollouts (H2, H3) | q = **44%**; z(V) − z(L) = 84% (+40 vs q); H3 not resolved | [`v4/`](v4/) |
+| v5 | 3 random draws, z(V) − z(L) − z(S), score as filter, 20-seed selection | z(V) − z(L), 20 seeds = **96%**, +16 [+5, +28] vs pooled random | [`v5/`](v5/) |
+| v6 | Per-factor ablation: 7 single-condition arms (clean, latency 100/250 ms, occlusion partial/heavy, jitter 5/15) × 4 seeds × 50 rollouts; learned scorer | lat250 = **24.5%** vs clean 53.5% (−29 [−45, −14]); occlusion costs yield, not policy; jitter arms ≈ 97% (seed-draw caveat); learned ≈ rule | [`v6/`](v6/) |
+| v7 | Matched-N=20 confound-closing controls: `random20`, `lat20` (latency alone) | **H2 resolved at matched N**: vl20 vs random20 +44 [+29, +62]; lat20 = 83.5% (H3 test vs vl20: −13 [−34, +3], not resolved) | [`v7/`](v7/) |
+| v8 | Completes the required baseline set: `psd20` (2026 PSD metric), `knn20` (audit paper's kNN scorer), matched N=20 | psd20 = **37.0%** (lowest of all N=20 arms); knn20 = **63.5%**; both resolved worse than vl20 | [`v8/`](v8/) |
 
 Every number in v1–v8 links to unedited logs and SHA-256 checksums in each folder's `PROOF.md` (for v7/v8 the
 checkpoints were not part of the archived results, so those folders have log and archive hashes but no checkpoint manifest). Compute: NVIDIA
@@ -37,7 +43,7 @@ Brev L40S (v1–v3) and AWS g6e.2xlarge L40S (v4–v8); Isaac Sim 6.0.1, Isaac L
 files (datasets, checkpoints) are archived outside git and identified by hash; see [Datasets and checkpoints](#datasets-and-checkpoints). Architecture and workflow:
 [`docs/TeleopQ_Architecture_Workflow.pdf`](docs/TeleopQ_Architecture_Workflow.pdf). Final report: [`report/TeleopQ_Final_Report.pdf`](report/TeleopQ_Final_Report.pdf).
 
-**Limitations:** one task, simulation only, a scripted operator, one 56-seed pool, final checkpoints only. In v6, each
+**Limitations:** one task, simulation only, a scripted operator, one 56-seed pool, final checkpoints only, and H3 (does visibility add value beyond latency?) is still unresolved (−13 points [−34, +3]). In v6, each
 condition uses its own recorded seed demos, so only large effects (250 ms latency) can be attributed to the factor itself.
 v7's single `random20` draw and v6's single-draw-per-arm design mean neither fully rules out a seed-identity confound on
 top of the training-seed bootstrap (see `analysis/methodology.md`). Not delivered from the original proposal: the real-time
@@ -45,7 +51,7 @@ ROS 2 monitor, camera noise (jitter was studied instead), and the stretch factor
 
 ## Claim
 
-A lightweight score of what the teleoperator could perceive while recording a demonstration (object visibility at the moment of contact V, observation latency L, and motion smoothness S) ranks seed demonstrations by real training value better than smoothness alone, and choosing seeds by it before Isaac Lab Mimic amplification produces better imitation policies at the same data budget.
+A score of what the teleoperator could perceive while recording a seed demonstration (object visibility around contact, V, and the delay of the operator's video feed, L), computed from the seed and its teleoperation log alone, ranks seeds by downstream training value better than smoothness, and curating by it before Isaac Lab Mimic amplification gives a better policy than random selection or published curation signals at the same number of seeds. The pre-registered version of the score also included smoothness S; that version failed (see Summary), and the final method is z(V) − z(L).
 
 ## Track
 
@@ -58,18 +64,19 @@ Does a perception-based score predict seed demonstration value (H1), does curati
 ## Method summary
 
 - **Simulator:** Isaac Sim 6.0.1 + Isaac Lab 3.0.0-beta2-post1, GR-1 humanoid pick-and-place task, Isaac Lab Mimic for demonstration amplification, BC-RNN (robomimic 0.4.0) for policy training.
-- **Degradation method:** injected into the teleoperator's *perception* during collection (latency as a lagging command tracker, jitter as Gaussian position noise, occlusion as per-step visibility probability), not into recorded trajectories after the fact. Only three factors are used (latency, occlusion, jitter), not the original proposal's six; see `NOVELTY_AUDIT.md` for why.
-- **Score:** q = z(V) − z(L) + z(S), with the corrected curation score z(V) − z(L) used from v4 onward after v3 showed S has the wrong sign (survivor bias).
-- **Baselines (all required by the reviewer checklist, all run as trained-and-evaluated arms):** random selection, all-seeds, smoothness (SPARC), a 2026 PSD-based smoothness metric, a published kNN typicality scorer, and an oracle.
+- **Degradation method:** injected into the scripted teleoperator's *perception* during collection, not into recorded trajectories: latency delays the video frame the operator acts on (0/100/250 ms), jitter adds Gaussian noise (5/15 mm) to the hand position it sees, and occlusion freezes its view with a probability set by how much of the object is visible. The operator corrects errors with gain K = 0.2 (see `operator/`). Only three factors are used (latency, occlusion, jitter), not the original proposal's six; see `NOVELTY_AUDIT.md` for why.
+- **Score:** pre-registered q = z(V) − z(L) + z(S); the corrected score z(V) − z(L) was declared before v4 after v3 showed S has the wrong sign (survivor bias), and is the method reported (see `score/`).
+- **Baselines (all run as trained-and-evaluated arms):** random selection, all seeds, smoothness (SPARC), a PSD-based smoothness score (our normalized variant of Sojib & Begum, 2026), a state-trajectory kNN typicality score (following Bedi, 2026), and an oracle from the injected degradation levels.
+- **Evaluation:** each arm amplifies its seeds to about 300 Mimic demos and trains 4 BC-RNN policies (2000 epochs), each evaluated on 50 rollouts; Wilson 95% intervals on pooled success and a two-stage bootstrap (20,000 replicates) for differences between arms.
 
 ## Repository layout
 
-- `v1/` … `v8/`, per-version scripts, logs, results, and a version-local README/PROOF (branches of the same name mark the commit where each version landed).
+- `v1/` … `v8/`, per-version scripts, logs, results, and a version-local README and `PROOF.md` (claim-to-log index). Branches `v1`–`v5` mark where those versions first landed.
 - `operator/`, the operator-side perception-injection method (latency/jitter/occlusion), canonical implementation and description.
 - `score/`, the V/L/S/q score definition and computation.
 - `experiments/`, the pre-declared seed-selection scripts for every curation arm (v4–v8), one entry per arm set.
 - `analysis/`, the full cross-version results table and the bootstrap/Wilson-CI methodology used throughout.
-- `report/`, the final conference-style report.
+- `report/`, the final report (PDF, LaTeX source, IEEE template class).
 - `docs/`, architecture/workflow diagram export.
 - `COMMAND_LOG.md`, job IDs, instance IDs, and the exact commands behind every run, from v1 onward.
 - `NOVELTY_AUDIT.md`, `LITERATURE_SURVEY.md`, kept current against the literature as the project's own baselines (CUPID, DemInf, the June 2026 audit paper, MoMaGen, the 2026 PSD metric) were identified.
@@ -78,12 +85,13 @@ Does a perception-based score predict seed demonstration value (H1), does curati
 
 - Architecture & workflow: [`docs/TeleopQ_Architecture_Workflow.pdf`](docs/TeleopQ_Architecture_Workflow.pdf)
 - Final report: [`report/TeleopQ_Final_Report.pdf`](report/TeleopQ_Final_Report.pdf) (LaTeX source: `report/TeleopQ_Final_Report.tex`)
+- Video demo: [Google Drive](https://drive.google.com/file/d/1o8d2guTAbLzAA_y2e790sr_4eawrTR5g/view?usp=sharing)
 
 ## Datasets and checkpoints
 
 All generated datasets, run archives and model checkpoints (about 22 GB) are in the team's Google shared drive:
 [CMPE 249 Project / Datasets](https://drive.google.com/drive/folders/1ucy_uGty56GHwQ8u_r0XXhxl5-Y6ZhW2)
-(SJSU accounts with access; ask a team member if you cannot open it).
+(shared with the team and the course instructor; ask a team member for access).
 
 | Drive folder | Contents |
 |---|---|
@@ -96,7 +104,7 @@ Each version's `PROOF.md` in this repository lists the SHA-256 of its archives.
 
 ## Reproduction
 
-Each version's `README.md` (under `vN/`) gives exact environment versions and the commands to reproduce that version's results, following the same Isaac Sim 6.0.1 / Isaac Lab 3.0.0-beta2-post1 / robomimic 0.4.0 stack throughout. `COMMAND_LOG.md` has the full job/instance history.
+Each version's `README.md` (under `vN/`) gives exact environment versions and the commands to reproduce that version's results, following the same Isaac Sim 6.0.1 / Isaac Lab 3.0.0-beta2-post1 / robomimic 0.4.0 stack throughout. v7 and v8 reused the v5 run drivers (`v5/scripts/`) with new arm lists; their selection scripts and full run logs are in `v7/` and `v8/`. The analysis tables can be regenerated from each folder's `eval.csv` (e.g. `python v6/scripts/tq_v6_analysis.py v6/results/eval.csv out/`). `COMMAND_LOG.md` has the full job/instance history.
 
 ## Original proposal abstract (kept for reference)
 
