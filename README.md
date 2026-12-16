@@ -76,9 +76,7 @@ Does a perception-based score predict seed demonstration value (H1), does curati
 
 ## Project documents
 
-- [Implementation plan (v1–v4)](https://claude.ai/artifact/CGKuoXy8frw7Qiwa7Z2hvd)
-- [Architecture & workflow](https://claude.ai/artifact/QuGkCLZ68P8zGYH4cqcPq4) (also exported as `docs/TeleopQ_Architecture_Workflow.pdf`)
-- [Project outline (course alignment)](https://claude.ai/artifact/Uhmo5U9TWVTZzvX6GT8JAo)
+- Architecture & workflow: [`docs/TeleopQ_Architecture_Workflow.pdf`](docs/TeleopQ_Architecture_Workflow.pdf)
 - Final report: [`report/TeleopQ_Final_Report.pdf`](report/TeleopQ_Final_Report.pdf) (LaTeX source: `report/TeleopQ_Final_Report.tex`)
 
 ## Reproduction
