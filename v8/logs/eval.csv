@@ -1,9 +1,0 @@
-arm,train_seed,successes,rollouts,success_rate,checkpoint
-psd20,1,36,50,0.72,logs/v8/Isaac-PickPlace-GR1T2-Abs-v0/v8_psd20_s1/20261212101006/models/model_epoch_2000.pth
-psd20,2,16,50,0.32,logs/v8/Isaac-PickPlace-GR1T2-Abs-v0/v8_psd20_s2/20261212101006/models/model_epoch_2000.pth
-psd20,3,4,50,0.08,logs/v8/Isaac-PickPlace-GR1T2-Abs-v0/v8_psd20_s3/20261212101006/models/model_epoch_2000.pth
-psd20,4,18,50,0.36,logs/v8/Isaac-PickPlace-GR1T2-Abs-v0/v8_psd20_s4/20261212101006/models/model_epoch_2000.pth
-knn20,1,39,50,0.78,logs/v8/Isaac-PickPlace-GR1T2-Abs-v0/v8_knn20_s1/20261212120613/models/model_epoch_2000.pth
-knn20,2,3,50,0.06,logs/v8/Isaac-PickPlace-GR1T2-Abs-v0/v8_knn20_s2/20261212120612/models/model_epoch_2000.pth
-knn20,3,46,50,0.92,logs/v8/Isaac-PickPlace-GR1T2-Abs-v0/v8_knn20_s3/20261212120613/models/model_epoch_2000.pth
-knn20,4,39,50,0.78,logs/v8/Isaac-PickPlace-GR1T2-Abs-v0/v8_knn20_s4/20261212120613/models/model_epoch_2000.pth
