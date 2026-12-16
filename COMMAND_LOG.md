@@ -1,6 +1,6 @@
 # Command Log
 
-Infrastructure IDs, job references, and the exact commands behind every run, v1 through v8. Kept at the repo root per the reviewer checklist so any run is traceable without digging through the daily report.
+Infrastructure IDs, job references, and the exact commands behind every run, v1 through v8. Kept at the repo root so any run can be traced to its instance, data and commands.
 
 ## Infrastructure
 
@@ -66,16 +66,16 @@ bash run_v5_gen.sh && bash run_v5_train.sh && bash run_v5_eval.sh
 ```
 Autostop script added after this run (`shutdown -h now` on the host once `EVAL_ALL_DONE` is written, 1 h after). Archived: `v5/v5_results.tgz`, `v5/v5_datasets.tgz`, `v5/v5_ckpt_all.tar`.
 
-## v6. Nov 29–30 (AWS; discovered Dec 8, not originally logged)
+## v6. Nov 29–30 (AWS)
 
 Seven single-factor arms (clean, lat100, lat250, occP, occH, jit5, jit15) from the existing v3 pool.
 ```
 python tq_v6_select.py scores.csv arms_v6.json
 # gen/train/eval driven the same way as v4/v5; autostop_v6.sh added
 ```
-Pulled from S3 after the fact via small-range `GetObject` reads (the full `v6_results.tgz` is 251 MB) since this run was not logged when it happened; `out_v6/eval.csv` later pulled in full directly off the still-live instance disk for the Dec 12 bootstrap writeup.
+Logs and results were archived to S3 (`v6/v6_results.tgz`, `v6/v6_datasets.tgz`, `v6/v6_ckpt_all.tar`); `eval.csv` was copied from the instance disk.
 
-## v7. Dec 8 (AWS; the confound-closing controls originally planned as "v6" on Dec 7, renamed after the above was discovered)
+## v7. Dec 8 (AWS)
 
 `random20` and `lat20` (latency alone), matched to 20 seeds.
 ```

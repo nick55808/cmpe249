@@ -1,4 +1,4 @@
-# TeleopQ: Perception-Aware Demonstration Curation for Humanoid Imitation Learning
+# TeleopQ: Perception-Aware Seed Curation for Humanoid Imitation Learning
 Sai Teja Nomula, Nicholas Bao, Baron Cai. CMPE 249 (Research Track), Fall 2026, San José State University
 
 | | |
@@ -104,7 +104,19 @@ Each version's `PROOF.md` in this repository lists the SHA-256 of its archives.
 
 ## Reproduction
 
-Each version's `README.md` (under `vN/`) gives exact environment versions and the commands to reproduce that version's results, following the same Isaac Sim 6.0.1 / Isaac Lab 3.0.0-beta2-post1 / robomimic 0.4.0 stack throughout. v7 and v8 reused the v5 run drivers (`v5/scripts/`) with new arm lists; their selection scripts and full run logs are in `v7/` and `v8/`. The analysis tables can be regenerated from each folder's `eval.csv` (e.g. `python v6/scripts/tq_v6_analysis.py v6/results/eval.csv out/`). `COMMAND_LOG.md` has the full job/instance history.
+**Environment.** NVIDIA container `nvcr.io/nvidia/isaac-lab:3.0.0-beta2-post1` (Isaac Sim 6.0.1, Isaac Lab 3.0.0-beta2, Isaac Lab Mimic, robomimic 0.4.0, PyTorch 2.10 + CUDA 12.8) on one NVIDIA L40S (46 GB). A full GPU/driver/package snapshot is in `v1/logs/environment.txt`. Run one simulator at a time.
+
+**Pipeline** (inside the container; paths as used on the run machine):
+
+1. Seed pool with operator-side degradation: `v3/scripts/run_v3_pool.sh` (runs `v3/scripts/tq_generate.py` over the 27-condition grid).
+2. Seed scores V, L, S, PSD, kNN, oracle: `python v3/scripts/tq_pool_scores.py` → `scores.csv` (copy in `v3/results/`).
+3. H1, per-seed Mimic yield and correlations: `v3/scripts/run_v3_yield.sh <lane> <n_lanes>`, then `v3/scripts/tq_h1.py`.
+4. Curation arms: `python vN/scripts/tq_vN_select.py scores.csv arms_vN.json` (N = 4…8; fixed RNG seeds, written before each run).
+5. Generate, train, evaluate each arm: `v5/scripts/start_v5.sh` launches `run_v5_gen.sh` (Mimic, 300 demos), `run_v5_train.sh` (BC-RNN via `v4/scripts/tq_train.py`, training seeds 1–4) and `run_v5_eval.sh` (50 rollouts per policy). v4 and v6–v8 use the same drivers with their own arm lists.
+6. Statistics: `python v5/scripts/tq_v5_analysis.py v4/results/eval.csv v5/results/eval.csv out/` and `python v6/scripts/tq_v6_analysis.py v6/results/eval.csv out/` (Wilson intervals, two-stage bootstrap).
+
+
+Each version's `README.md` (under `vN/`) gives that version's exact commands and settings. v7 and v8 reused the v5 run drivers (`v5/scripts/`) with new arm lists; their selection scripts and full run logs are in `v7/` and `v8/`. The analysis tables can be regenerated from each folder's `eval.csv` (e.g. `python v6/scripts/tq_v6_analysis.py v6/results/eval.csv out/`). `COMMAND_LOG.md` has the full job/instance history.
 
 ## Original proposal abstract (kept for reference)
 

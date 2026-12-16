@@ -1,6 +1,6 @@
 # TeleopQ v8: completing the required baseline set
 
-**Question:** the project outline's reviewer checklist promises five baselines plus an oracle: random, all-seeds, smoothness (SPARC and the 2026 PSD metric), and the audit paper's kNN scorer. Auditing the experiment log on Dec 12 found that PSD and kNN had only ever been computed as `scores.csv` diagnostics (`psd_hf`, `knn` columns), never selected-on, amplified, trained, or evaluated as their own curation arm. v8 closes that gap.
+**Question:** the project proposal promises five baselines plus an oracle: random, all-seeds, smoothness (SPARC and the 2026 PSD metric), and the audit paper's kNN scorer. Auditing the experiment log on Dec 12 found that PSD and kNN had only ever been computed as `scores.csv` diagnostics (`psd_hf`, `knn` columns), never selected-on, amplified, trained, or evaluated as their own curation arm. v8 closes that gap.
 
 ## Design
 
@@ -32,7 +32,7 @@ Full ranking across every matched-N=20 arm run in this project: **vl20 (96%) > l
 1. Both required literature baselines are resolved worse than TeleopQ's own composite score. This is the strongest evidence the project has for its novelty claim.
 2. psd20 is the *lowest*-scoring arm run in this project, including below random selection. This is consistent with (not contradictory to) the H1 finding (v3) that smoothness-type signals correlate negatively with training value here: PSD is a smoothness proxy by construction, and the same survivor-bias mechanism that broke SPARC and the original q score appears to break it too.
 3. knn20 is the stronger of the two literature baselines and the strongest baseline the project did not design itself, but it is still clearly behind the composite score.
-4. **This closes the baseline-completion gap found Dec 12.** Every baseline named in the project outline's reviewer checklist has now been run as a trained-and-evaluated curation arm.
+4. **This closes the baseline-completion gap found Dec 12.** Every baseline named in the project proposal has now been run as a trained-and-evaluated curation arm.
 
 ## Files
 

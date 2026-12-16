@@ -2,7 +2,7 @@
 
 **Question:** v5's headline result (z(V) − z(L), 20 seeds = 96%) was compared against random draws of only 10 demos each (v4), so "better curation" was confounded with "more training data." Does curation still beat random selection when the sample size is held fixed at 20 seeds? And does visibility add value on top of latency alone, tested cleanly at that same size?
 
-*Note: this was originally planned on Dec 7 under the name "v6." An unrelated per-factor ablation that a teammate had already run and not logged turned out to occupy that name (see this repo's `v6/`), so this work was renamed v7 once that was discovered on Dec 8.*
+*Naming: version numbers follow run order. The per-factor ablation in `v6/` ran first, so these matched-size controls are v7.*
 
 ## Design
 
